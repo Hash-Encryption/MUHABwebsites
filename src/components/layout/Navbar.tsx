@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { Button } from '../common/Button';
 import { MuhabEmblemImage } from '../common/MuhabLogo';
 import { 
   Menu, 
@@ -10,14 +9,14 @@ import {
 import { audioSynth } from '../../utils/audioSynth';
 
 interface NavbarProps {
-  onOpenContact: () => void;
+  onOpenContact?: () => void;
   onOpenMenu?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => {
-  const { language, toggleLanguage, t } = useLanguage();
+export const Navbar: React.FC<NavbarProps> = ({ onOpenMenu }) => {
+  const { language, toggleLanguage } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeNav, setActiveNav] = useState<string>('#portfolio');
+  const [activeNav, setActiveNav] = useState<string>('#ecosystem');
 
   useEffect(() => {
     let lastScrolled = false;
@@ -35,20 +34,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => 
 
   const navItems = [
     {
-      label: language === 'ar' ? 'مشاريعنا' : 'Portfolio',
-      href: '#portfolio',
+      label: language === 'ar' ? 'المنظومة' : 'Ecosystem',
+      href: '#ecosystem',
     },
     {
-      label: language === 'ar' ? 'المسارات التفاعلية' : 'Disciplines',
-      href: '#disciplines',
+      label: language === 'ar' ? 'المواقع المخصصة' : 'Custom Sites',
+      href: '#custom-studio',
     },
     {
-      label: language === 'ar' ? 'خدماتنا' : 'Services',
-      href: '#services',
-    },
-    {
-      label: language === 'ar' ? 'النتائج والسرعة' : 'Metrics',
-      href: '#metrics',
+      label: language === 'ar' ? 'الباقات والأسعار' : 'Pricing',
+      href: '#pricing',
     },
     {
       label: language === 'ar' ? 'تواصل معنا' : 'Contact',
@@ -57,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => 
   ];
 
   useEffect(() => {
-    const sectionIds = ['portfolio', 'disciplines', 'services', 'metrics', 'contact'];
+    const sectionIds = ['ecosystem', 'custom-studio', 'pricing', 'contact'];
     const handleScrollSpy = () => {
       const scrollPos = window.scrollY + 140;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -139,8 +134,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => 
               <span className="font-black text-white text-sm sm:text-base tracking-wider leading-tight flex items-center gap-1.5">
                 MUHAB <span className="text-[#a6ff2e] font-semibold text-[9px] tracking-widest px-1.5 py-0.5 rounded bg-[#a6ff2e]/10 border border-[#a6ff2e]/30">STUDIO</span>
               </span>
-              <span className="text-[9px] sm:text-[10px] text-[#a6ff2e]/80 font-medium tracking-wider">
-                {language === 'ar' ? 'صُنّاع المواقع السعودية' : 'Saudi Webmakers'}
+              <span className="text-[9px] sm:text-[10px] text-[#84FF00]/80 font-medium tracking-wider">
+                {language === 'ar' ? 'منظومة الأعمال الرقمية' : 'Digital Commerce Ecosystem'}
               </span>
             </div>
           </a>
@@ -195,17 +190,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => 
               <span className="tracking-wider">{language === 'ar' ? 'ع / EN' : 'AR / EN'}</span>
             </button>
 
-            {/* High-visibility Primary CTA Button */}
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                onOpenContact();
-              }}
-              className="font-bold text-xs py-2 px-4 shadow-[0_0_15px_rgba(166,255,46,0.25)]"
+            {/* Single High-Contrast Pill CTA: Scrolls to Pricing */}
+            <a
+              href="#pricing"
+              onClick={(e) => handleNavClick(e, '#pricing')}
+              className="inline-flex items-center justify-center rounded-full bg-[#84FF00] hover:bg-[#99ff33] text-[#050706] font-bold text-xs py-2 px-5 shadow-[0_0_20px_rgba(132,255,0,0.28)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer"
             >
-              {t('ctaStartProject')}
-            </Button>
+              {language === 'ar' ? 'اختر باقتك' : 'View Packages'}
+            </a>
           </div>
 
           {/* Mobile & Tablet Menu Button - Instant Click Response */}

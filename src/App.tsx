@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp } from 'lucide-react';
 import { LanguageProvider } from './context/LanguageContext';
+import { muhabConfig, type BillingCycle } from './config/muhabConfig';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -13,23 +14,17 @@ if (typeof window !== 'undefined') {
 import { Navbar } from './components/layout/Navbar';
 import { CurvedNavigation } from './components/navigation';
 import { HeroSection } from './components/hero/HeroSection';
-import { TrustRibbon } from './components/trust/TrustRibbon';
-import { EcosystemSection } from './components/ecosystem/EcosystemSection';
-import { PortfolioSection } from './components/portfolio/PortfolioSection';
-import { ServicesSection } from './components/services/ServicesSection';
-import { FlowingMenuSection, ManifestoSection, CurvedLoopSection, TextLoopSection } from './components/showcase';
-
-import { MetricsSection } from './components/metrics/MetricsSection';
-import { MagicBentoSection } from './components/bento';
-import { ProcessSection } from './components/process';
-import { TestimonialsSection } from './components/testimonials';
-import { FaqSection } from './components/faq';
-import { ConsultationBanner } from './components/contact/ConsultationBanner';
-import { SocialPhysicsShowcase, IntroSplashScreen, MobileQuickActionBar, NotFoundPage, FloatingWhatsApp } from './components/common';
-import { AgencyLandingPage } from './components/agency';
+import { EcosystemComparisonSection } from './components/ecosystem/EcosystemComparisonSection';
+import { EcosystemBentoSection } from './components/ecosystem/EcosystemBentoSection';
+import { CustomStudioSection } from './components/portfolio/CustomStudioSection';
+import { DoneForYouSection } from './components/process/DoneForYouSection';
+import { PricingSection } from './components/pricing/PricingSection';
+import { AuthoritySection } from './components/metrics/AuthoritySection';
+import { ContactHubFaqSection } from './components/faq/ContactHubFaqSection';
+import { IntroSplashScreen, NotFoundPage, FloatingWhatsApp } from './components/common';
 import { Footer } from './components/layout/Footer';
 import { LivePreviewModal } from './components/portfolio/LivePreviewModal';
-import { ContactModal } from './components/contact/ContactModal';
+import { PackageCheckoutModal } from './components/contact/PackageCheckoutModal';
 import { projects } from './data/portfolioData';
 import type { Project } from './types';
 
@@ -42,27 +37,21 @@ export function AppContent() {
       .replace(/^\/index\.html$/i, '');
     return normalized !== '' && normalized !== '/';
   });
-  const [activeView] = useState<'classic' | 'agency'>(() => {
-    if (typeof window !== 'undefined' && window.location.search.includes('view=agency')) {
-      return 'agency';
-    }
-    return 'classic';
-  });
+
   const [introExiting, setIntroExiting] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
   const [curvedNavOpen, setCurvedNavOpen] = useState(false);
-  const [contactModalOpen, setContactModalOpen] = useState(false);
-  const [preselectedService, setPreselectedService] = useState('');
+
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>('annual');
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [selectedPackageId, setSelectedPackageId] = useState<string>('muhab-full-os');
+
   const [previewProject, setPreviewProject] = useState<Project | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [showQuickActionBar, setShowQuickActionBar] = useState(false);
-  const [isInBottomZone, setIsInBottomZone] = useState(false);
 
-  // Global scroll tracking for top neon beam
   const { scrollYProgress, scrollY } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 350, damping: 30 });
 
-  // Initialize Global Lenis 120 FPS Inertial Smooth Scroll synchronized with GSAP
   useEffect(() => {
     if (isNotFound) return;
     const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
@@ -75,57 +64,30 @@ export function AppContent() {
       smoothWheel: true,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.0,
-      syncTouch: false, // Preserves buttery-smooth 120Hz native momentum on mobile touchscreens
+      syncTouch: false,
     });
 
     (window as unknown as { __lenis: Lenis }).__lenis = lenis;
-
-    // Connect Lenis with GSAP ScrollTrigger so they never get desynchronized
     lenis.on('scroll', ScrollTrigger.update);
 
     const tickerCb = (time: number) => {
       lenis.raf(time * 1000);
     };
-
     gsap.ticker.add(tickerCb);
     gsap.ticker.lagSmoothing(0);
 
-    // Efficient IntersectionObserver for bottom consultation zone (zero layout thrashing)
-    const consultationEl = document.querySelector('#consultation');
-    let consultationObserver: IntersectionObserver | null = null;
-    if (consultationEl) {
-      consultationObserver = new IntersectionObserver(
-        ([entry]) => {
-          setIsInBottomZone(entry.isIntersecting);
-        },
-        { rootMargin: '0px 0px -80px 0px' }
-      );
-      consultationObserver.observe(consultationEl);
-    }
-
-    // State change guards to prevent unnecessary re-renders during high-speed scrolling
     let lastBackToTop = false;
-    let lastQuickAction = false;
-
     const unsub = scrollY.on('change', (latest) => {
       const nextBackToTop = latest > 900;
-      const nextQuickAction = latest > 850;
       if (nextBackToTop !== lastBackToTop) {
         lastBackToTop = nextBackToTop;
         setShowBackToTop(nextBackToTop);
-      }
-      if (nextQuickAction !== lastQuickAction) {
-        lastQuickAction = nextQuickAction;
-        setShowQuickActionBar(nextQuickAction);
       }
     });
 
     return () => {
       gsap.ticker.remove(tickerCb);
       unsub();
-      if (consultationObserver) {
-        consultationObserver.disconnect();
-      }
       lenis.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
@@ -134,17 +96,17 @@ export function AppContent() {
   const scrollToTop = () => {
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
     if (lenis) {
-      lenis.scrollTo(0, { duration: 1.2 });
+      lenis.scrollTo(0, { duration: 1.0 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  const handleOpenContact = (serviceTitle?: string) => {
-    if (serviceTitle) {
-      setPreselectedService(serviceTitle);
+  const handleOpenCheckout = (packageId?: string) => {
+    if (packageId) {
+      setSelectedPackageId(packageId);
     }
-    setContactModalOpen(true);
+    setCheckoutOpen(true);
   };
 
   const handleSelectProjectId = (id: string) => {
@@ -154,9 +116,8 @@ export function AppContent() {
     }
   };
 
-  // Prevent background scrolling and pause Lenis only when full modals are active
   useEffect(() => {
-    const isLocked = contactModalOpen || previewProject !== null;
+    const isLocked = checkoutOpen || previewProject !== null;
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
 
     if (isLocked) {
@@ -171,184 +132,131 @@ export function AppContent() {
       document.body.style.overflow = '';
       lenis?.start();
     };
-  }, [contactModalOpen, previewProject]);
+  }, [checkoutOpen, previewProject]);
 
   if (isNotFound) {
     return (
-      <div className="min-h-screen w-full bg-[#020a06] text-slate-100 flex flex-col selection:bg-[#a6ff2e]/30 selection:text-[#a6ff2e]">
-        <NotFoundPage onOpenContact={() => handleOpenContact()} />
-        <ContactModal
-          isOpen={contactModalOpen}
-          onClose={() => {
-            setContactModalOpen(false);
-            setPreselectedService('');
-          }}
-          preselectedService={preselectedService}
+      <div className="min-h-dvh w-full bg-[#050706] text-[#F5F5F7] flex flex-col">
+        <NotFoundPage onOpenContact={() => handleOpenCheckout('muhab-full-os')} />
+        <PackageCheckoutModal
+          isOpen={checkoutOpen}
+          selectedPackageId={selectedPackageId}
+          billingCycle={billingCycle}
+          onSelectPackageId={setSelectedPackageId}
+          onClose={() => setCheckoutOpen(false)}
         />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#020a06] text-slate-100 flex flex-col selection:bg-[#a6ff2e]/30 selection:text-[#a6ff2e] ambient-glow-bg">
-      {/* 120 FPS Global Neon Scroll Progress Indicator */}
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#050706] text-[#F5F5F7] flex flex-col selection:bg-[#84FF00]/30 selection:text-[#84FF00] ambient-glow-bg">
+      {/* Global Scroll Progress Indicator */}
       <motion.div
-        className="fixed top-0 inset-x-0 z-[70] h-[2.5px] bg-gradient-to-r from-emerald-500 via-[#a6ff2e] to-emerald-400 origin-left rtl:origin-right shadow-[0_0_12px_#a6ff2e,0_0_20px_rgba(166,255,46,0.6)] pointer-events-none"
+        className="fixed top-0 inset-x-0 z-[70] h-[2px] bg-[#84FF00] origin-left rtl:origin-right pointer-events-none"
         style={{ scaleX: smoothProgress }}
       />
 
-      {/* Floating Back-to-Top Quick Glide Capsule (Desktop & Large Screens) */}
+      {/* Back to Top */}
       <AnimatePresence>
-        {showBackToTop && !contactModalOpen && !previewProject && !curvedNavOpen && (
+        {showBackToTop && !checkoutOpen && !previewProject && !curvedNavOpen && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            type="button"
+            initial={{ opacity: 0, scale: 0.85, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            exit={{ opacity: 0, scale: 0.85, y: 16 }}
             onClick={scrollToTop}
-            className="hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-[#051a11]/90 hover:bg-[#0c261b] border border-emerald-500/35 hover:border-[#a6ff2e] text-[#a6ff2e] shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(166,255,46,0.25)] backdrop-blur-xl transition-all cursor-pointer group"
+            className="hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-[#84FF00] backdrop-blur-xl transition-all cursor-pointer"
             aria-label="Scroll to top"
           >
-            <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUp className="w-5 h-5" />
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* Mobile High-Converting Floating Quick Action Bar (Revealed after scrolling past Hero, auto-hides in Consultation & Footer zone) */}
-      <AnimatePresence>
-        {showQuickActionBar && !isInBottomZone && (introFinished || introExiting) && !contactModalOpen && !previewProject && !curvedNavOpen && (
-          <MobileQuickActionBar onOpenContact={() => handleOpenContact()} />
-        )}
-      </AnimatePresence>
-
-      {/* Luxury Cinematic Awwwards Entry Splash Screen */}
-      <IntroSplashScreen 
-        onStartExit={() => setIntroExiting(true)} 
+      {/* Section 0: Auto-Transitioning Logo Intro */}
+      <IntroSplashScreen
+        onStartExit={() => setIntroExiting(true)}
         onComplete={() => setIntroFinished(true)}
       />
 
       {/* Sticky Global Navigation */}
-      <Navbar 
-        onOpenContact={() => handleOpenContact()} 
+      <Navbar
+        onOpenContact={() => handleOpenCheckout('muhab-full-os')}
         onOpenMenu={() => setCurvedNavOpen(true)}
       />
 
-      {/* Modern Curved SVG Path Wipe Navigation Drawer */}
+      {/* Mobile Navigation Drawer */}
       <CurvedNavigation
         isOpen={curvedNavOpen}
         onClose={() => setCurvedNavOpen(false)}
         onOpen={() => setCurvedNavOpen(true)}
         onToggle={() => setCurvedNavOpen((prev) => !prev)}
-        onOpenContact={() => handleOpenContact()}
+        onOpenContact={() => handleOpenCheckout('muhab-full-os')}
         isIntroActive={!introFinished}
-        isModalOpen={contactModalOpen || previewProject !== null}
+        isModalOpen={checkoutOpen || previewProject !== null}
       />
 
-      {activeView === 'agency' ? (
-        <AgencyLandingPage onOpenContact={() => handleOpenContact()} />
-      ) : (
-        <>
-          {/* Main Content Sections with Seamless Cinematic Camera Zoom Landing (120 FPS GPU Hardware-Accelerated) */}
-          <motion.main 
-            animate={{
-              scale: introExiting ? 1 : 0.97,
-              opacity: introExiting ? 1 : 0.4,
-              y: introExiting ? 0 : 16,
-            }}
-            style={{ willChange: 'transform, opacity' }}
-            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 flex flex-col origin-center w-full max-w-full overflow-x-hidden pb-12 lg:pb-0"
-          >
-            {/* Split Hero Section with iPhone 16 Pro Mockup Showcase */}
-            <HeroSection
-              onOpenContact={() => handleOpenContact()}
-              onSelectProject={handleSelectProjectId}
-            />
+      {/* Main 8-Section Architecture */}
+      <motion.main
+        animate={{
+          scale: introExiting ? 1 : 0.98,
+          opacity: introExiting ? 1 : 0.4,
+        }}
+        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+        className="flex-1 flex flex-col origin-center w-full max-w-full overflow-x-hidden"
+      >
+        {/* Section 1: Ecosystem Hero */}
+        <HeroSection onSelectProject={handleSelectProjectId} />
 
-            {/* 4-Card Trust & Core Differentiators Ribbon */}
-            <TrustRibbon />
+        {/* Section 2: Replace 5 Subscriptions Reframe */}
+        <EcosystemComparisonSection />
 
-            {/* Awwwards Interactive Draggable Curved Loop Vision Ribbon from React Bits */}
-            <CurvedLoopSection />
+        {/* Section 3: MUHAB Ecosystem Grid (Live Demos First) */}
+        <EcosystemBentoSection />
 
-            {/* Digital Ecosystem & SaaS Products ("لا نبني مجرد مواقع، بل نبتكر منتجات متكاملة") */}
-            <EcosystemSection
-              onOrderProduct={(productName) => handleOpenContact(productName)}
-            />
+        {/* Section 4: Custom Flagship Websites Studio */}
+        <CustomStudioSection onPreviewProject={(project) => setPreviewProject(project)} />
 
-            {/* React Bits Interactive Wave TextLoop Showcase */}
-            <TextLoopSection />
+        {/* Section 5: Done-For-You 3-Step Bridge */}
+        <DoneForYouSection />
 
-            {/* Filterable Portfolio & Live Showcases Grid */}
-            <PortfolioSection
-              onPreviewProject={(project) => setPreviewProject(project)}
-              onRequestSimilar={(title) => handleOpenContact(title)}
-            />
+        {/* Section 6: Transparent Discounted Pricing */}
+        <PricingSection
+          billingCycle={billingCycle}
+          onChangeBillingCycle={setBillingCycle}
+          onSelectPackage={(pkgId) => handleOpenCheckout(pkgId)}
+        />
 
-            {/* Awwwards Scroll-Driven Typography Reveal Manifesto from React Bits */}
-            <ManifestoSection onOpenContact={(title) => handleOpenContact(title)} />
+        {/* Section 7: Technical Authority & Saudi Compliance */}
+        <AuthoritySection />
 
-            {/* 6-Card Services Grid Matrix */}
-            <ServicesSection
-              onRequestService={(serviceTitle) => handleOpenContact(serviceTitle)}
-            />
+        {/* Section 8: Direct Contact Hub & Blunt FAQs */}
+        <ContactHubFaqSection />
+      </motion.main>
 
-            {/* 4-Step Engineering Methodology & SLA Roadmap */}
-            <ProcessSection onRequestConsultation={() => handleOpenContact()} />
+      <Footer onOpenContact={() => handleOpenCheckout('muhab-full-os')} />
 
-            {/* Awwwards-Grade Interactive Flowing Menu Showcase from React Bits */}
-            <FlowingMenuSection
-              onOpenContact={(serviceTitle) => handleOpenContact(serviceTitle)}
-              onSelectProject={handleSelectProjectId}
-            />
-
-            {/* Metrics, Proof & Engineering Comparison Section */}
-            <MetricsSection />
-
-            {/* React Bits Interactive 3D MagicBento Architecture Section */}
-            <MagicBentoSection onOpenContact={(title) => handleOpenContact(title)} />
-
-            {/* Real Client Success Stories & Social Proof */}
-            <TestimonialsSection />
-
-            {/* Transparent B2B FAQ Accordion */}
-            <FaqSection onOpenContact={() => handleOpenContact()} />
-
-            {/* Awwwards Physics-Driven Interactive Social Showcase */}
-            <section id="social-showcase" className="relative pt-10 sm:pt-12 pb-6 sm:pb-8 bg-[#020a06] px-4 sm:px-6 lg:px-8 scroll-mt-24">
-              <SocialPhysicsShowcase />
-            </section>
-
-            {/* Pre-Footer High-Converting Consultation Banner with Interactive Particle Wave Background */}
-            <ConsultationBanner onOpenContact={() => handleOpenContact()} />
-          </motion.main>
-
-          {/* Comprehensive Modern 4-Column Luxury Footer */}
-          <Footer onOpenContact={() => handleOpenContact()} />
-        </>
-      )}
-
-      {/* Floating High-Converting Smart WhatsApp Action Button (Active Presence & Radar Beacon) */}
+      {/* Pinned WhatsApp Orb */}
       <FloatingWhatsApp
-        isModalOpen={contactModalOpen || previewProject !== null || curvedNavOpen}
+        phoneNumber={muhabConfig.whatsappNumber}
+        isModalOpen={checkoutOpen || previewProject !== null || curvedNavOpen}
       />
 
-      {/* Live Interactive Project Device Modal */}
+      {/* Live Interactive Project Modal */}
       <LivePreviewModal
         project={previewProject}
         onClose={() => setPreviewProject(null)}
-        onRequestSimilar={(title) => handleOpenContact(title)}
+        onRequestSimilar={() => handleOpenCheckout('custom-studio')}
       />
 
-      {/* Instant WhatsApp Project Inquiry Modal */}
-      <ContactModal
-        isOpen={contactModalOpen}
-        onClose={() => {
-          setContactModalOpen(false);
-          setPreselectedService('');
-        }}
-        preselectedService={preselectedService}
+      {/* Done-For-You Package -> Name & Number -> WhatsApp Modal */}
+      <PackageCheckoutModal
+        isOpen={checkoutOpen}
+        selectedPackageId={selectedPackageId}
+        billingCycle={billingCycle}
+        onSelectPackageId={setSelectedPackageId}
+        onClose={() => setCheckoutOpen(false)}
       />
     </div>
   );
@@ -361,4 +269,3 @@ export default function App() {
     </LanguageProvider>
   );
 }
-

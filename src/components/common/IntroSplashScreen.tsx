@@ -15,7 +15,10 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onStartExi
   const [progress, setProgress] = useState(0);
   const [isReady, setIsReady] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
+  const [isFinished, setIsFinished] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return sessionStorage.getItem('muhab_intro_seen') === '1';
+  });
   const [isMuted, setIsMuted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isExitingRef = useRef(false);
@@ -58,6 +61,9 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onStartExi
     if (isExitingRef.current) return;
     isExitingRef.current = true;
     setIsExiting(true);
+    try {
+      sessionStorage.setItem('muhab_intro_seen', '1');
+    } catch {}
     
     // Notify parent to start smooth camera landing on Hero
     onStartExitRef.current?.();
@@ -74,8 +80,17 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onStartExi
     }, 650);
   }, []);
 
+  // Skip immediately if already seen in this session
+  useEffect(() => {
+    if (isFinished) {
+      onStartExitRef.current?.();
+      onCompleteRef.current?.();
+    }
+  }, [isFinished]);
+
   // Loading Simulation, Sound Design & Lightweight Ambient Dust Engine
   useEffect(() => {
+    if (isFinished) return;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -115,10 +130,10 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onStartExi
         setIsReady(true);
         audioSynth.playHarmonicSuccess();
 
-        // Auto transition after 3000ms if user doesn't click Enter or Skip
+        // Auto transition after ~2.0s total (1.1s progress + 0.9s hold)
         const autoExitTimeout = setTimeout(() => {
           handleExit();
-        }, 3000);
+        }, 900);
 
         return () => clearTimeout(autoExitTimeout);
       }
@@ -406,7 +421,7 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onStartExi
                   {language === 'ar' ? '✨ تصاميم مخصصة 100%' : '✨ 100% Bespoke'}
                 </span>
                 <span className="text-[10.5px] font-bold text-slate-200 bg-[#03150d]/85 border border-emerald-500/30 px-3 py-1 rounded-full shadow-sm">
-                  {language === 'ar' ? '⚡ استجابة فائقة < 0.8s' : '⚡ Sub-Second Speed'}
+                  {language === 'ar' ? 'استجابة فائقة أقل من 0.8 ثانية' : 'Sub-Second < 0.8s'}
                 </span>
                 <span className="text-[10.5px] font-bold text-slate-200 bg-[#03150d]/85 border border-emerald-500/30 px-3 py-1 rounded-full shadow-sm">
                   {language === 'ar' ? '📈 مضاعفة التحويل والمبيعات' : '📈 Maximum ROI'}

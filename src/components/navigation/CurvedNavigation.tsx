@@ -3,7 +3,6 @@ import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { Curve } from './Curve';
 import { NavLink } from './NavLink';
-import { MagneticButton } from './MagneticButton';
 import { MuhabEmblemImage } from '../common/MuhabLogo';
 import { audioSynth } from '../../utils/audioSynth';
 import { 
@@ -30,12 +29,8 @@ interface CurvedNavigationProps {
 
 export const CurvedNavigation: React.FC<CurvedNavigationProps> = ({
   isOpen: controlledIsOpen,
-  onOpen: controlledOnOpen,
   onClose: controlledOnClose,
-  onToggle: controlledOnToggle,
   onOpenContact,
-  isIntroActive = false,
-  isModalOpen = false,
 }) => {
   const { language, isRTL, toggleLanguage, t } = useLanguage();
   const [internalIsOpen, setInternalIsOpen] = useState(false);
@@ -63,20 +58,6 @@ export const CurvedNavigation: React.FC<CurvedNavigationProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const handleToggle = () => {
-    if (controlledOnToggle) {
-      controlledOnToggle();
-    } else if (isControlled) {
-      if (isOpen) {
-        controlledOnClose?.();
-      } else {
-        controlledOnOpen?.();
-      }
-    } else {
-      setInternalIsOpen((prev) => !prev);
-    }
-  };
-
   const handleClose = useCallback(() => {
     try {
       audioSynth.playHoverBlip();
@@ -87,23 +68,6 @@ export const CurvedNavigation: React.FC<CurvedNavigationProps> = ({
       setInternalIsOpen(false);
     }
   }, [isControlled, controlledOnClose]);
-
-  const [showMagnetic, setShowMagnetic] = useState(false);
-
-  // Show magnetic button on scroll or when drawer is open
-  useEffect(() => {
-    let lastShow = false;
-    const handleScroll = () => {
-      const show = window.scrollY > 120;
-      if (show !== lastShow) {
-        lastShow = show;
-        setShowMagnetic(show);
-      }
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Handle ESC key to close
   useEffect(() => {
@@ -119,57 +83,27 @@ export const CurvedNavigation: React.FC<CurvedNavigationProps> = ({
   const navItems = [
     {
       label: language === 'ar' ? 'الرئيسية' : 'Home',
-      sublabel: language === 'ar' ? 'البداية ورؤية الاستوديو' : 'The Studio Vision',
+      sublabel: language === 'ar' ? 'منظومة الأعمال الرقمية' : 'Digital Commerce Ecosystem',
       href: '#hero',
     },
     {
-      label: language === 'ar' ? 'مشاريعنا' : 'Selected Works',
-      sublabel: language === 'ar' ? 'أحدث النماذج الرقمية الحية' : 'Curated Live Showcases',
-      href: '#portfolio',
-    },
-    {
-      label: language === 'ar' ? 'بيان الاستوديو' : 'Studio Manifesto',
-      sublabel: language === 'ar' ? 'فلسفة الهندسة والأداء الفائق' : 'Our Engineering Philosophy',
-      href: '#manifesto',
-    },
-    {
-      label: language === 'ar' ? 'منظومتنا الرقمية' : 'Digital Ecosystem',
-      sublabel: language === 'ar' ? 'تقييمي، بوينت باس، فودس' : 'Taqyeemi, PointPass, Foodus',
+      label: language === 'ar' ? 'المنظومة' : 'Ecosystem',
+      sublabel: language === 'ar' ? 'فودس، بوينت باس، تقييمي، بيجر' : 'Foodus, PointPass, Taqyeemi, Pagers',
       href: '#ecosystem',
     },
     {
-      label: language === 'ar' ? 'خدماتنا' : 'Our Services',
-      sublabel: language === 'ar' ? 'تصميم، تطوير، بوابات دفع، SEO' : 'Bespoke UI, Next.js, SEO',
-      href: '#services',
+      label: language === 'ar' ? 'المواقع المخصصة' : 'Custom Sites',
+      sublabel: language === 'ar' ? 'معاينة حية لمشاريعنا الفاخرة' : 'Live Flagship Showcases',
+      href: '#custom-studio',
     },
     {
-      label: language === 'ar' ? 'المسارات التفاعلية' : 'Kinetic Disciplines',
-      sublabel: language === 'ar' ? 'العرض الانسيابي الحي 120 FPS' : '120 FPS Flowing Menu Preview',
-      href: '#disciplines',
+      label: language === 'ar' ? 'الباقات والأسعار' : 'Pricing',
+      sublabel: language === 'ar' ? 'عروض الإطلاق الشاملة' : 'Launch Packages & Add-ons',
+      href: '#pricing',
     },
     {
-      label: language === 'ar' ? 'منهجية العمل' : 'Methodology',
-      sublabel: language === 'ar' ? 'مراحل البناء وضمان الإطلاق' : '4-Step Engineering Roadmap',
-      href: '#process',
-    },
-    {
-      label: language === 'ar' ? 'النتائج والسرعة' : 'Metrics & Proof',
-      sublabel: language === 'ar' ? 'أرقام حقيقية للسوق السعودي' : 'Sub-Second Performance',
-      href: '#metrics',
-    },
-    {
-      label: language === 'ar' ? 'المعمارية التقنية' : 'Bento Architecture',
-      sublabel: language === 'ar' ? 'أركان المنظومة الهندسية الفائقة' : 'Interactive 3D Bento Grid',
-      href: '#bento-architecture',
-    },
-    {
-      label: language === 'ar' ? 'الأسئلة الشائعة' : 'FAQ & Inquiries',
-      sublabel: language === 'ar' ? 'إجابات واضحة لقرارات واثقة' : 'Clear Answers to Objections',
-      href: '#faq',
-    },
-    {
-      label: language === 'ar' ? 'تواصل معنا' : 'Contact & Booking',
-      sublabel: language === 'ar' ? 'استشارة فورية وحساب التكلفة' : 'Direct Inquiry & Proposal',
+      label: language === 'ar' ? 'تواصل معنا' : 'Contact',
+      sublabel: language === 'ar' ? 'الأسئلة الشائعة والواتساب المباشر' : 'FAQs & Direct WhatsApp',
       href: '#contact',
     },
   ];
@@ -245,26 +179,7 @@ export const CurvedNavigation: React.FC<CurvedNavigationProps> = ({
 
   return (
     <>
-      {/* Floating Magnetic Menu Button Trigger (Only when drawer is closed and page is scrolled) */}
-      <AnimatePresence>
-        {!isIntroActive && !isModalOpen && !isOpen && showMagnetic && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: -10 }}
-            transition={{ duration: 0.25 }}
-            className="fixed top-5 end-6 z-[130] pointer-events-auto hidden lg:block"
-          >
-            <MagneticButton
-              isOpen={false}
-              onClick={handleToggle}
-              isRTL={isRTL}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* AnimatePresence for Backdrop & Curved Drawer (Instant fast rendering) */}
+      {/* AnimatePresence for Backdrop & Curved Drawer (Mobile drawer on small viewports) */}
       <AnimatePresence>
         {isOpen && (
           <div
