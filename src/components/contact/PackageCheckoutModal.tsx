@@ -78,7 +78,6 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
 
   const validatePhone = (raw: string): boolean => {
     const digits = raw.replace(/\D/g, '');
-    // Accepts 05xxxxxxxx (10 digits), 5xxxxxxxx (9 digits), or 9665xxxxxxxx (12 digits)
     return /^05\d{8}$/.test(digits) || /^5\d{8}$/.test(digits) || /^9665\d{8}$/.test(digits);
   };
 
@@ -129,7 +128,6 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
       activePackage.isOneTime ? '' : isAr ? '/شهرياً' : '/mo'
     }`;
 
-    // Optional non-blocking lead capture webhook
     if (muhabConfig.leadWebhookUrl) {
       try {
         fetch(muhabConfig.leadWebhookUrl, {
@@ -170,49 +168,45 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
           aria-labelledby="checkout-modal-title"
           className="fixed inset-0 z-[140] flex items-end sm:items-center justify-center p-0 sm:p-4"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 bg-[#04070E]/80 backdrop-blur-sm"
           />
 
-          {/* Frosted Dark Glass Modal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            initial={{ opacity: 0, scale: 0.97, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 20 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] bg-[#0B0E0D]/95 border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 sm:p-8"
+            exit={{ opacity: 0, scale: 0.97, y: 18 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl bg-[#0B1120] border border-white/[0.12] p-6 sm:p-8 text-start"
           >
-            {/* Header */}
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <h2 id="checkout-modal-title" className="text-xl font-black text-[#F5F5F7]">
+                <h2 id="checkout-modal-title" className="text-xl font-bold text-[#F8FAFC]">
                   {isAr ? 'تفعيل باقتك عبر واتساب' : 'Activate Your Package via WhatsApp'}
                 </h2>
-                <p className="text-xs text-[#A1A1AA] mt-1">
+                <p className="text-xs text-[#94A3B8] mt-1">
                   {isAr
-                    ? 'أدخل اسمك ورقم جوالك فقط وسنتولى الباقي عنك.'
-                    : 'Enter your name and mobile number—we handle the entire setup.'}
+                    ? 'أدخل اسمك ورقم جوالك فقط وسنتولى الإعداد عنك.'
+                    : 'Enter your name and mobile number, and our team handles the setup.'}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={isAr ? 'إغلاق النافذة' : 'Close modal'}
-                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-[#A1A1AA] hover:text-[#F5F5F7] transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-lg bg-[#060A14] hover:bg-[#101829] border border-white/[0.1] flex items-center justify-center text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Selected Package Summary + Switcher */}
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 mb-6">
+            <div className="rounded-xl bg-[#060A14] border border-white/[0.08] p-4 mb-6">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-semibold text-[#84FF00]">
+                <span className="text-xs font-medium text-[#E5D3B3]">
                   {activePackage.isOneTime
                     ? isAr
                       ? 'دفعة واحدة'
@@ -226,39 +220,38 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
                     : 'Monthly Plan'}
                 </span>
                 <div className="flex items-baseline gap-2 tabular-nums">
-                  <span className="text-xs text-[#71717A] line-through">
+                  <span className="text-xs text-[#7C8EA6] line-through">
                     {activePackage.originalSAR.toLocaleString()}
                   </span>
-                  <span className="text-base font-black text-[#F5F5F7]">
+                  <span className="text-base font-bold text-[#F8FAFC]">
                     {activePackage.discountedSAR.toLocaleString()} {isAr ? 'ر.س' : 'SAR'}
                   </span>
                 </div>
               </div>
 
-              <label className="block text-[11px] text-[#71717A] mb-1.5" htmlFor="package-select">
-                {isAr ? 'الباقة المختارة (يمكنك التغيير)' : 'Selected Package (Switch if needed)'}
+              <label className="block text-[11px] text-[#7C8EA6] mb-1.5" htmlFor="package-select">
+                {isAr ? 'الباقة المختارة' : 'Selected Package'}
               </label>
-              <select
-                id="package-select"
-                value={activePackage.id}
-                onChange={(e) => onSelectPackageId(e.target.value)}
-                className="w-full rounded-xl bg-[#050706] border border-white/[0.12] px-3.5 py-2.5 text-sm font-bold text-[#F5F5F7] focus:outline-none focus:border-[#84FF00]"
-              >
+                  <select
+                    id="package-select"
+                    value={activePackage.id}
+                    onChange={(e) => onSelectPackageId(e.target.value)}
+                    className="w-full min-h-[44px] rounded-lg bg-[#0B1120] border border-white/[0.14] px-3.5 py-2.5 text-sm font-semibold text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3]"
+                  >
                 {allPackages.map((pkg) => (
                   <option key={pkg.id} value={pkg.id}>
-                    {isAr ? pkg.nameAr : pkg.nameEn} — {pkg.discountedSAR.toLocaleString()}{' '}
-                    {isAr ? 'ر.س' : 'SAR'}
+                    {isAr ? pkg.nameAr : pkg.nameEn} ({pkg.discountedSAR.toLocaleString()}{' '}
+                    {isAr ? 'ر.س' : 'SAR'})
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Form */}
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
                 <label
                   htmlFor="checkout-name"
-                  className="block text-xs font-semibold text-[#F5F5F7] mb-1.5"
+                  className="block text-xs font-medium text-[#F8FAFC] mb-1.5"
                 >
                   {isAr ? 'الاسم أو اسم النشاط التجاري' : 'Name or Business Name'}
                 </label>
@@ -269,7 +262,7 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={isAr ? 'مثال: مطعم الخال أو أحمد' : 'e.g. Al-Khal Dining or Ahmed'}
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/[0.12] px-4 py-3 text-sm text-[#F5F5F7] placeholder:text-[#71717A] focus:outline-none focus:border-[#84FF00]"
+                  className="w-full min-h-[44px] rounded-lg bg-[#060A14] border border-white/[0.14] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#8B9BB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3]"
                 />
                 {errors.name && <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>}
               </div>
@@ -277,12 +270,15 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
               <div>
                 <label
                   htmlFor="checkout-phone"
-                  className="block text-xs font-semibold text-[#F5F5F7] mb-1.5"
+                  className="block text-xs font-medium text-[#F8FAFC] mb-1.5"
                 >
                   {isAr ? 'رقم الجوال' : 'Mobile Number'}
                 </label>
-                <div className="flex items-center rounded-xl bg-white/[0.04] border border-white/[0.12] focus-within:border-[#84FF00] overflow-hidden" dir="ltr">
-                  <span className="px-3.5 py-3 text-sm font-mono font-bold text-[#A1A1AA] bg-white/[0.03] border-r border-white/[0.08]">
+                <div
+                  className="flex items-center rounded-lg bg-[#060A14] border border-white/[0.14] focus-within:ring-2 focus-within:ring-[#E5D3B3] overflow-hidden"
+                  dir="ltr"
+                >
+                  <span className="px-3.5 py-3 text-sm font-mono font-semibold text-[#94A3B8] bg-[#0B1120] border-r border-white/[0.08]">
                     +966
                   </span>
                   <input
@@ -293,7 +289,7 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="5XXXXXXXX"
-                    className="w-full bg-transparent px-3.5 py-3 text-sm font-mono text-[#F5F5F7] placeholder:text-[#71717A] focus:outline-none tabular-nums"
+                    className="w-full min-h-[44px] bg-transparent px-3.5 py-3 text-sm font-mono text-[#F8FAFC] placeholder:text-[#8B9BB4] focus:outline-none tabular-nums"
                   />
                 </div>
                 {errors.phone && <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>}
@@ -301,7 +297,7 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
 
               <button
                 type="submit"
-                className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#84FF00] hover:bg-[#99ff33] text-[#050706] font-black text-sm inline-flex items-center justify-center gap-2 shadow-[0_0_28px_rgba(132,255,0,0.3)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full mt-2 py-3.5 px-6 rounded-lg bg-[#E5D3B3] hover:bg-[#F2E4C8] text-[#060A14] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>
                   {isAr ? 'تأكيد والانتقال لواتساب مهاب' : 'Confirm & Open MUHAB WhatsApp'}
@@ -309,12 +305,12 @@ export const PackageCheckoutModal: React.FC<PackageCheckoutModalProps> = ({
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] text-center pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#84FF00] shrink-0" />
+              <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#7C8EA6] text-center pt-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#E5D3B3] shrink-0" />
                 <span>
                   {isAr
-                    ? 'نجهز كل شيء عنك - الرد خلال دقائق بدون أي تسجيل حساب.'
-                    : 'We set up everything for you—replies in minutes with zero account signup.'}
+                    ? 'إعداد كامل بدون أي تسجيل حساب.'
+                    : 'Done-For-You setup with zero account signup.'}
                 </span>
               </p>
             </form>

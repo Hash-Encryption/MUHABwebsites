@@ -12,148 +12,128 @@ export const EcosystemComparisonSection: React.FC = () => {
         '5 اشتراكات منفصلة (كاشير + منيو + ولاء + تقييمات + بيجر)',
         'بيانات عملاء مفقودة وغير مترابطة بين الأنظمة',
         'أجهزة نداء بلاستيكية تتلف وتضيع وتحتاج شحن يومي',
-        'فواتير شهرية متعددة وعمولات خفية على الطلبات',
+        'اشتراكات شهرية متفرقة وعمولات خفية على الطلبات',
       ]
     : [
         '5 disconnected subscriptions (POS, menu, loyalty, reviews, buzzers)',
         'Fragmented customer data with zero cross-tool sync',
         'Plastic hardware buzzers that break, get lost, and require charging',
-        'Multiple monthly invoices and hidden per-order commissions',
+        'Fragmented monthly subscriptions and hidden per-order commissions',
       ];
 
   const loopSteps = isAr
     ? [
-        { title: 'فودس', sub: 'طلب ودفع فوري' },
-        { title: 'بيجر', sub: 'إشعار الجاهزية' },
-        { title: 'بوينت باس', sub: 'نقاط ولاء تلقائية' },
-        { title: 'تقييمي', sub: 'تقييم 5 نجوم' },
+        { num: '01', title: 'فودس', sub: 'طلب وتوجيه للمطبخ' },
+        { num: '02', title: 'بيجر مهاب', sub: 'إشعار الجاهزية' },
+        { num: '03', title: 'بوينت باس', sub: 'نقاط ولاء تلقائية' },
+        { num: '04', title: 'تقييمي', sub: 'تقييم 5 نجوم' },
       ]
     : [
-        { title: 'Foodus', sub: 'Order & Instant Pay' },
-        { title: 'Pagers', sub: 'Ready Alert' },
-        { title: 'PointPass', sub: 'Auto Loyalty' },
-        { title: 'Taqyeemi', sub: '5-Star Review' },
+        { num: '01', title: 'Foodus', sub: 'Order & Kitchen Route' },
+        { num: '02', title: 'Pagers', sub: 'Ready Alert' },
+        { num: '03', title: 'PointPass', sub: 'Auto Loyalty' },
+        { num: '04', title: 'Taqyeemi', sub: '5-Star Review' },
       ];
 
   const FlowArrow = isRTL ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative py-20 sm:py-24 bg-[#050706] px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+    <section className="relative py-20 sm:py-24 bg-[#060A14] px-4 sm:px-6 lg:px-8 border-b border-white/[0.06]">
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-2xl text-start mb-10 sm:mb-12">
           <h2
-            className={`text-2xl sm:text-3xl md:text-4xl font-black text-[#F5F5F7] mb-3 text-balance ${
-              isAr ? 'leading-[1.25]' : 'leading-tight tracking-tight'
+            className={`text-2xl sm:text-3xl md:text-4xl font-bold text-[#F8FAFC] mb-3 text-balance ${
+              isAr ? 'leading-[1.25]' : 'leading-[1.15] tracking-tight'
             }`}
           >
-            {isAr ? 'استبدل 5 اشتراكات بمنظومة واحدة متصلة' : 'Replace 5 Subscriptions with 1 Connected Ecosystem'}
+            {isAr ? 'استبدل 5 اشتراكات بمنظومة واحدة متصلة' : 'Replace five disconnected tools with one operating system.'}
           </h2>
-          <p className="text-sm sm:text-base text-[#A1A1AA] text-pretty">
+          <p className="text-sm sm:text-base text-[#94A3B8]">
             {isAr
-              ? 'كل تطبيق في مهاب يتحدث مع الآخر تلقائياً، لتحويل كل طلب إلى عميل دائم وتقييم حقيقي.'
-              : 'Every MUHAB app talks to the next automatically, turning every single order into repeat loyalty and 5-star proof.'}
+              ? 'كل تطبيق في مهاب يتصل بالآخر تلقائياً لتحويل كل طلب إلى زيارة متكررة وتقييم حقيقي.'
+              : 'Every MUHAB module hands off automatically to the next, turning each order into repeat loyalty and public proof.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Dimmed Old Way Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 apple-card p-6 sm:p-8 opacity-75"
-          >
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                {isAr ? 'الوضع المعتاد' : 'Before MUHAB'}
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-[#71717A]">
-                {isAr ? 'تشتت وتكلفة مضاعفة' : 'Fragmented & Costly'}
-              </span>
-            </div>
-
-            <h3 className="text-xl font-bold text-[#F5F5F7] mb-5">
-              {isAr ? 'الطريقة التقليدية' : 'The Traditional Stack'}
+        {/* Single Unified Editorial Split Container */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="editorial-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-white/[0.08]"
+        >
+          {/* Fragmented Stack Column */}
+          <div className="lg:col-span-5 p-6 sm:p-9 bg-[#060A14]/60 text-start">
+            <span className="text-xs font-medium tracking-[0.1em] uppercase text-[#7C8EA6] block mb-4">
+              {isAr ? 'قبل مهاب' : 'Fragmented Stack'}
+            </span>
+            <h3 className="text-xl font-bold text-[#F8FAFC] mb-5">
+              {isAr ? 'الطريقة التقليدية' : 'Multiple Separate Vendors'}
             </h3>
-
             <ul className="space-y-3.5">
               {oldWayItems.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-[#A1A1AA]">
-                  <span className="mt-0.5 w-5 h-5 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
-                    <X className="w-3 h-3 text-red-400" />
-                  </span>
+                <li key={idx} className="flex items-start gap-3 text-sm text-[#94A3B8]">
+                  <X className="w-4 h-4 text-[#7C8EA6] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Luminous Unified MUHAB Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 apple-card-featured p-6 sm:p-8 flex flex-col justify-between"
-          >
+          {/* Unified MUHAB Column */}
+          <div className="lg:col-span-7 p-6 sm:p-9 bg-[#0B1120] flex flex-col justify-between text-start">
             <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-semibold text-[#84FF00]">
-                  {isAr ? 'الحل المتكامل' : 'Unified OS'}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span className="text-xs font-medium tracking-[0.1em] uppercase text-[#E5D3B3]">
+                  {isAr ? 'منظومة مهاب الموحدة' : 'Unified MUHAB OS'}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#84FF00]/15 border border-[#84FF00]/30 text-[11px] font-bold text-[#84FF00]">
+                <span className="text-xs font-semibold text-[#94A3B8]">
                   {isAr ? 'اشتراك واحد • 0% عمولة' : '1 Subscription • 0% Commission'}
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black text-[#F5F5F7] mb-3">
-                {isAr ? 'منظومة مهاب الواحدة' : 'The Unified MUHAB Ecosystem'}
+              <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC] mb-6">
+                {isAr ? 'رحلة عميل متصلة من الطلب حتى التقييم' : 'One connected guest loop from order to review'}
               </h3>
-              <p className="text-sm text-[#A1A1AA] mb-7">
-                {isAr
-                  ? 'رحلة عميل مؤتمتة بالكامل من لحظة مسح الباركود وحتى التقييم على خرائط جوجل:'
-                  : 'One automated loop from QR scan to 5-star Google review:'}
-              </p>
 
-              {/* Connected Automated Loop */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-7">
                 {loopSteps.map((step, idx) => (
                   <div
-                    key={step.title}
-                    className="relative flex flex-col justify-between p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]"
+                    key={step.num}
+                    className="p-4 rounded-xl bg-[#060A14] border border-white/[0.08] flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[11px] font-bold text-[#84FF00] tabular-nums">
-                        0{idx + 1}
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-mono font-semibold text-[#E5D3B3] tabular-nums">
+                        {step.num}
                       </span>
                       {idx < loopSteps.length - 1 && (
-                        <FlowArrow className="w-3.5 h-3.5 text-[#71717A] hidden xl:block" />
+                        <FlowArrow className="w-3.5 h-3.5 text-[#7C8EA6] hidden xl:block" />
                       )}
                     </div>
-                    <div className="text-sm font-bold text-[#F5F5F7]">{step.title}</div>
-                    <div className="text-[11px] text-[#A1A1AA] mt-0.5">{step.sub}</div>
+                    <div className="text-sm font-bold text-[#F8FAFC]">{step.title}</div>
+                    <div className="text-xs text-[#94A3B8] mt-0.5">{step.sub}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.08] text-xs text-[#F5F5F7]">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#84FF00]" />
-                {isAr ? 'قاعدة بيانات موحدة' : 'Single unified customer database'}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-5 border-t border-white/[0.08] text-xs text-[#CBD5E1]">
+              <span className="inline-flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#E5D3B3]" />
+                {isAr ? 'قاعدة بيانات موحدة' : 'Unified customer database'}
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#84FF00]" />
-                {isAr ? 'ربط مباشر مع مدى و Apple Pay' : 'Native Mada & Apple Pay'}
+              <span className="inline-flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#E5D3B3]" />
+                {isAr ? 'دعم مدى و Apple Pay' : 'Mada & Apple Pay support'}
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#84FF00]" />
-                {isAr ? 'إطلاق خلال 48 ساعة' : '48h Done-For-You launch'}
+              <span className="inline-flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#E5D3B3]" />
+                {isAr ? 'إعداد وتسليم خلال 48 ساعة' : '48h Done-For-You launch'}
               </span>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

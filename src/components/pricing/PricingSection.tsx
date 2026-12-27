@@ -6,7 +6,7 @@ import {
   getDisplayPrice,
   type BillingCycle,
 } from '../../config/muhabConfig';
-import { Check, X, ChevronDown, ExternalLink, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, X, ChevronDown, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface PricingSectionProps {
   billingCycle: BillingCycle;
@@ -19,11 +19,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   onChangeBillingCycle,
   onSelectPackage,
 }) => {
-  const { language, isRTL } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === 'ar';
   const [matrixOpen, setMatrixOpen] = useState(false);
-
-  const CtaArrow = isRTL ? ArrowLeft : ArrowRight;
 
   const trustPills = isAr
     ? [
@@ -40,46 +38,48 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       ];
 
   return (
-    <section id="pricing" className="relative py-20 sm:py-28 bg-[#050706] px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <section
+      id="pricing"
+      className="relative py-20 sm:py-28 bg-[#060A14] px-4 sm:px-6 lg:px-8 border-b border-white/[0.06] scroll-mt-20"
+    >
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-[#84FF00] mb-3">
-            {isAr ? 'الباقات والأسعار' : 'TRANSPARENT LAUNCH PRICING'}
-          </p>
-          <h2
-            className={`text-2xl sm:text-3xl md:text-4xl font-black text-[#F5F5F7] mb-3 text-balance ${
-              isAr ? 'leading-[1.25]' : 'leading-tight tracking-tight'
-            }`}
-          >
-            {isAr ? 'استثمر في منظومة واحدة تغنيك عن الجميع' : 'One Clear Investment. Zero Hidden Fees.'}
-          </h2>
-          <p className="text-sm sm:text-base text-[#A1A1AA] text-pretty">
-            {isAr
-              ? 'أسعار إطلاق مخفضة شاملة الإعداد الكامل من فريق مهاب بدون أي عمولات على مبيعاتك.'
-              : 'Discounted launch rates including full Done-For-You onboarding and 0% commission on your orders.'}
-          </p>
-        </div>
+        {/* Header & Billing Toggle */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <div className="max-w-2xl text-start">
+            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#E5D3B3] mb-3">
+              {isAr ? 'الباقات والأسعار' : 'Launch Pricing'}
+            </p>
+            <h2
+              className={`text-3xl sm:text-4xl font-bold text-[#F8FAFC] mb-3 text-balance ${
+                isAr ? 'leading-[1.25]' : 'leading-[1.12] tracking-tight'
+              }`}
+            >
+              {isAr ? 'استثمر في منظومة واحدة بدون رسوم خفية' : 'Clear pricing. Zero hidden commissions.'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              {isAr
+                ? 'أسعار الإطلاق شاملة الإعداد الكامل عبر فريق مهاب بدون أي عمولة على الطلبات.'
+                : 'Launch rates include Done-For-You onboarding and 0% commission on your orders.'}
+            </p>
+          </div>
 
-        {/* Apple-Style Segmented Billing Toggle */}
-        <div className="flex flex-col items-center justify-center mb-12 sm:mb-14">
           <div
             role="radiogroup"
-            aria-label={isAr ? 'دورة الفوترة' : 'Billing Cycle'}
-            className="inline-flex items-center p-1.5 rounded-full bg-white/[0.04] border border-white/[0.08]"
+            aria-label={isAr ? 'دورة الدفع' : 'Billing Cycle'}
+            className="inline-flex self-start lg:self-auto items-center p-1 rounded-xl bg-[#0B1120] border border-white/[0.1]"
           >
             <button
               type="button"
               role="radio"
               aria-checked={billingCycle === 'monthly'}
               onClick={() => onChangeBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 billingCycle === 'monthly'
-                  ? 'bg-[#84FF00] text-[#050706] shadow-sm'
-                  : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
+                  ? 'bg-[#E5D3B3] text-[#060A14]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
-              {isAr ? 'دفع شهري' : 'Monthly'}
+              {isAr ? 'شهري' : 'Monthly'}
             </button>
 
             <button
@@ -87,18 +87,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               role="radio"
               aria-checked={billingCycle === 'annual'}
               onClick={() => onChangeBillingCycle('annual')}
-              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 billingCycle === 'annual'
-                  ? 'bg-[#84FF00] text-[#050706] shadow-sm'
-                  : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
+                  ? 'bg-[#E5D3B3] text-[#060A14]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
-              <span>{isAr ? 'دفع سنوي' : 'Annual'}</span>
+              <span>{isAr ? 'سنوي' : 'Annual'}</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                  billingCycle === 'annual'
-                    ? 'bg-[#050706]/15 text-[#050706]'
-                    : 'bg-[#84FF00]/15 text-[#84FF00]'
+                className={`text-[10px] font-bold ${
+                  billingCycle === 'annual' ? 'text-[#060A14]/75' : 'text-[#E5D3B3]'
                 }`}
               >
                 {isAr ? muhabConfig.annualSavingsLabelAr : muhabConfig.annualSavingsLabelEn}
@@ -107,8 +105,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
         </div>
 
-        {/* 3 Main Package Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-10">
+        {/* 3 Main Package Columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch mb-10">
           {muhabConfig.tiers.map((tier) => {
             const prices = getDisplayPrice(tier, billingCycle);
             const isFeatured = Boolean(tier.isFeatured);
@@ -116,96 +114,96 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             return (
               <div
                 key={tier.id}
-                className={`relative flex flex-col justify-between p-6 sm:p-8 transition-transform duration-300 ${
-                  isFeatured
-                    ? 'apple-card-featured lg:scale-[1.04] lg:-translate-y-2 z-10'
-                    : 'apple-card'
+                className={`flex flex-col justify-between p-6 sm:p-8 text-start ${
+                  isFeatured ? 'editorial-surface-featured' : 'editorial-surface'
                 }`}
               >
-                {/* Floating Top Badge on Featured Middle Tier */}
-                {isFeatured && (
-                  <div className="mb-4 inline-flex self-start items-center px-3.5 py-1 rounded-full bg-[#84FF00] text-[#050706] text-[11px] font-black tracking-wide">
-                    {isAr ? tier.badgeAr : tier.badgeEn}
-                  </div>
-                )}
-
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <h3 className="text-xl font-black text-[#F5F5F7]">
-                      {isAr ? tier.nameAr : tier.nameEn}
-                    </h3>
-                    <span className="px-2.5 py-1 rounded-full bg-[#84FF00]/15 border border-[#84FF00]/30 text-[11px] font-bold text-[#84FF00] tabular-nums">
-                      {isAr ? tier.discountBadgeAr : tier.discountBadgeEn}
+                  <div className="flex items-center justify-between gap-2 mb-3 min-h-[24px]">
+                    <span className="text-xs font-semibold text-[#E5D3B3]">
+                      {isFeatured
+                        ? isAr
+                          ? tier.badgeAr
+                          : tier.badgeEn
+                        : isAr
+                        ? tier.discountBadgeAr
+                        : tier.discountBadgeEn}
                     </span>
+                    {isFeatured && (
+                      <span className="text-[11px] font-medium text-[#94A3B8] tabular-nums">
+                        {isAr ? tier.discountBadgeAr : tier.discountBadgeEn}
+                      </span>
+                    )}
                   </div>
 
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed mb-6">
+                  <h3 className="text-xl font-bold text-[#F8FAFC] mb-2">
+                    {isAr ? tier.nameAr : tier.nameEn}
+                  </h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-6">
                     {isAr ? tier.bestForAr : tier.bestForEn}
                   </p>
 
-                  {/* Price Block */}
-                  <div className="mb-6 pb-6 border-b border-white/[0.08]">
+                  {/* Price */}
+            <div className="mb-6 pb-6 border-b border-white/[0.08]">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm text-[#71717A] line-through tabular-nums">
+                      <span className="text-xs text-[#8B9BB4] line-through tabular-nums">
                         {prices.original.toLocaleString()} {isAr ? 'ر.س' : 'SAR'}
                       </span>
                       {isFeatured && (
-                        <span className="text-[11px] text-[#71717A]">
-                          {isAr ? '(قيمة الأدوات منفردة)' : '(tools separately)'}
+                        <span className="text-[11px] text-[#8B9BB4]">
+                          {isAr ? '(قيمة الأدوات منفردة)' : '(separately)'}
                         </span>
                       )}
                     </div>
 
                     <div className="flex items-baseline gap-2">
                       {tier.isOneTime && (
-                        <span className="text-xs font-medium text-[#A1A1AA]">
-                          {isAr ? 'يبدأ من' : 'Starting from'}
+                        <span className="text-xs text-[#94A3B8]">
+                          {isAr ? 'يبدأ من' : 'From'}
                         </span>
                       )}
-                      <span className="text-4xl font-black text-[#F5F5F7] tabular-nums tracking-tight">
+                      <span className="text-4xl font-bold text-[#F8FAFC] tabular-nums tracking-tight">
                         {prices.discounted.toLocaleString()}
                       </span>
-                      <span className="text-sm font-semibold text-[#A1A1AA]">
+                      <span className="text-sm text-[#94A3B8]">
                         {isAr ? 'ر.س' : 'SAR'}
                         {!tier.isOneTime && (isAr ? ' / شهرياً' : ' / mo')}
                       </span>
                     </div>
 
                     {tier.dailyCostHintAr && (
-                      <p className="mt-2 text-xs font-semibold text-[#84FF00] tabular-nums">
+                      <p className="mt-2 text-xs font-medium text-[#E5D3B3] tabular-nums">
                         {isAr ? tier.dailyCostHintAr : tier.dailyCostHintEn}
                       </p>
                     )}
                   </div>
 
-                  {/* Features List */}
+                  {/* Features */}
                   <ul className="space-y-3 mb-8">
                     {(isAr ? tier.featuresAr : tier.featuresEn).map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-[#F5F5F7]/90">
-                        <Check className="w-4 h-4 text-[#84FF00] shrink-0 mt-0.5" />
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
+                        <Check className="w-4 h-4 text-[#E5D3B3] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* CTA */}
                 <div>
                   <button
                     type="button"
                     onClick={() => onSelectPackage(tier.id)}
-                    className={`w-full py-3.5 px-6 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
+                    className={`w-full min-h-[44px] py-3 px-5 rounded-lg text-sm font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] ${
                       isFeatured
-                        ? 'bg-[#84FF00] hover:bg-[#99ff33] text-[#050706] shadow-[0_0_28px_rgba(132,255,0,0.3)]'
-                        : 'bg-white/[0.08] hover:bg-white/[0.14] text-[#F5F5F7] border border-white/[0.12]'
+                        ? 'bg-[#E5D3B3] hover:bg-[#F2E4C8] text-[#060A14]'
+                        : 'bg-[#060A14] hover:bg-[#101829] text-[#F8FAFC] border border-white/[0.14] hover:border-[#E5D3B3]/40'
                     }`}
                   >
-                    <span>{isAr ? tier.ctaAr : tier.ctaEn}</span>
-                    <CtaArrow className="w-4 h-4" />
+                    {isAr ? tier.ctaAr : tier.ctaEn}
                   </button>
 
                   {tier.microNoteAr && (
-                    <p className="mt-2.5 text-center text-[11px] text-[#A1A1AA]">
+                    <p className="mt-2.5 text-center text-[11px] text-[#7C8EA6]">
                       {isAr ? tier.microNoteAr : tier.microNoteEn}
                     </p>
                   )}
@@ -215,33 +213,33 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           })}
         </div>
 
-        {/* Layer B: Standalone & Hardware Bar */}
-        <div className="apple-card p-6 sm:p-8 mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-            <h3 className="text-base sm:text-lg font-bold text-[#F5F5F7]">
-              {isAr ? 'تحتاج منتجاً واحداً فقط أو إضافات؟' : 'Need a Standalone App or Hardware Kit?'}
+        {/* Standalone Products Bar */}
+        <div className="editorial-surface p-6 sm:p-8 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 text-start">
+            <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+              {isAr ? 'منتجات منفردة وملحقات' : 'Standalone Products & Hardware'}
             </h3>
-            <span className="text-xs text-[#71717A]">
-              {isAr ? 'تفعيل مباشر عبر مهاب بدون اشتراك كامل' : 'Direct activation via MUHAB without a full bundle'}
+            <span className="text-xs text-[#7C8EA6]">
+              {isAr ? 'تفعيل مباشر عبر مهاب بدون باقة كاملة' : 'Direct activation without a full bundle'}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-white/[0.08]">
             {muhabConfig.standaloneItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5 flex flex-col justify-between gap-4"
+                className="py-5 md:py-0 md:px-6 first:pt-0 first:md:ps-0 last:pb-0 last:md:pe-0 flex flex-col justify-between gap-4 text-start"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <h4 className="text-sm font-bold text-[#F5F5F7]">
+                    <h4 className="text-sm font-bold text-[#F8FAFC]">
                       {isAr ? item.nameAr : item.nameEn}
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-bold text-[#84FF00]">
+                    <span className="text-[11px] font-medium text-[#E5D3B3]">
                       {isAr ? item.badgeAr : item.badgeEn}
                     </span>
                   </div>
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed mb-3">
+                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-2">
                     {isAr ? item.subtitleAr : item.subtitleEn}
                   </p>
                   {item.externalUrl && (
@@ -249,7 +247,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-[#84FF00] hover:underline mb-2"
+                      className="inline-flex items-center gap-1 text-xs text-[#E5D3B3] hover:text-[#F2E4C8]"
                     >
                       <span>{isAr ? item.externalLabelAr : item.externalLabelEn}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -257,15 +255,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                <div className="flex items-center justify-between pt-2">
                   <div className="flex items-baseline gap-2 tabular-nums">
-                    <span className="text-xs text-[#71717A] line-through">
+                    <span className="text-xs text-[#7C8EA6] line-through">
                       {item.originalPriceSAR}
                     </span>
-                    <span className="text-lg font-black text-[#F5F5F7]">
+                    <span className="text-lg font-bold text-[#F8FAFC]">
                       {item.discountedPriceSAR}
                     </span>
-                    <span className="text-[11px] text-[#A1A1AA]">
+                    <span className="text-[11px] text-[#94A3B8]">
                       {isAr ? 'ر.س' : 'SAR'}
                       {!item.isOneTime && (isAr ? '/ش' : '/mo')}
                     </span>
@@ -274,9 +272,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectPackage(item.id)}
-                    className="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-[#84FF00] hover:text-[#050706] text-[#F5F5F7] text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#060A14] hover:bg-[#101829] border border-white/[0.12] hover:border-[#E5D3B3]/40 text-[#F8FAFC] text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    {isAr ? 'اطلب الآن' : 'Order Now'}
+                    {isAr ? 'اطلب الآن' : 'Order'}
                   </button>
                 </div>
               </div>
@@ -284,19 +282,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
         </div>
 
-        {/* Expandable Full Feature Matrix */}
+        {/* Expandable Feature Comparison Matrix */}
         <div className="flex flex-col items-center mb-10">
           <button
             type="button"
             onClick={() => setMatrixOpen((prev) => !prev)}
             aria-expanded={matrixOpen}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-bold text-[#F5F5F7] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B1120] hover:bg-[#101829] border border-white/[0.1] text-xs font-semibold text-[#F8FAFC] transition-colors cursor-pointer"
           >
             <span>
-              {isAr ? 'عرض مقارنة جميع المزايا بالتفصيل' : 'Compare All Features in Detail'}
+              {isAr ? 'مقارنة جميع المزايا بالتفصيل' : 'Compare All Features'}
             </span>
             <ChevronDown
-              className={`w-4 h-4 transition-transform duration-200 ${matrixOpen ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 text-[#E5D3B3] transition-transform duration-200 ${matrixOpen ? 'rotate-180' : ''}`}
             />
           </button>
 
@@ -309,20 +307,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 transition={{ duration: 0.25 }}
                 className="w-full overflow-hidden mt-6"
               >
-                <div className="apple-card p-4 sm:p-6 overflow-x-auto">
+                <div className="editorial-surface p-4 sm:p-6 overflow-x-auto">
                   <table className="w-full text-start border-collapse min-w-[560px]">
                     <thead>
-                      <tr className="border-b border-white/[0.08] text-xs text-[#A1A1AA]">
-                        <th className="py-3 px-3 text-start font-semibold">
+                      <tr className="border-b border-white/[0.08] text-xs text-[#94A3B8]">
+                        <th className="py-3 px-3 text-start font-medium">
                           {isAr ? 'الميزة' : 'Feature'}
                         </th>
-                        <th className="py-3 px-3 text-center font-semibold">
+                        <th className="py-3 px-3 text-center font-medium">
                           {isAr ? 'باقة النمو' : 'Growth'}
                         </th>
-                        <th className="py-3 px-3 text-center font-bold text-[#84FF00]">
+                        <th className="py-3 px-3 text-center font-bold text-[#E5D3B3]">
                           {isAr ? 'المنظومة الكاملة' : 'Full OS'}
                         </th>
-                        <th className="py-3 px-3 text-center font-semibold">
+                        <th className="py-3 px-3 text-center font-medium">
                           {isAr ? 'المواقع المخصصة' : 'Custom Studio'}
                         </th>
                       </tr>
@@ -330,7 +328,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     <tbody className="divide-y divide-white/[0.06] text-xs">
                       {muhabConfig.featureMatrix.map((row, idx) => (
                         <tr key={idx}>
-                          <td className="py-3.5 px-3 text-[#F5F5F7]">
+                          <td className="py-3.5 px-3 text-[#F8FAFC]">
                             {isAr ? row.labelAr : row.labelEn}
                           </td>
                           {(['growth', 'fullOs', 'customStudio'] as const).map((col) => {
@@ -339,12 +337,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                               <td key={col} className="py-3.5 px-3 text-center">
                                 {typeof val === 'boolean' ? (
                                   val ? (
-                                    <Check className="w-4 h-4 text-[#84FF00] mx-auto" />
+                                    <Check className="w-4 h-4 text-[#E5D3B3] mx-auto" />
                                   ) : (
-                                    <X className="w-4 h-4 text-[#71717A] mx-auto" />
+                                    <X className="w-4 h-4 text-[#475569] mx-auto" />
                                   )
                                 ) : (
-                                  <span className="font-semibold text-[#F5F5F7] tabular-nums">
+                                  <span className="font-semibold text-[#F8FAFC] tabular-nums">
                                     {val}
                                   </span>
                                 )}
@@ -361,14 +359,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Trust Pills Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        {/* Minimal Trust Strip */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-2">
           {trustPills.map((pill) => (
             <div
               key={pill}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.025] border border-white/[0.08] text-xs text-[#A1A1AA]"
+              className="inline-flex items-center gap-2 text-xs text-[#94A3B8]"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#84FF00] shrink-0" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#E5D3B3] shrink-0" />
               <span>{pill}</span>
             </div>
           ))}

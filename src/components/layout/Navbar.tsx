@@ -1,11 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { MuhabEmblemImage } from '../common/MuhabLogo';
-import { 
-  Menu, 
-  Globe
-} from 'lucide-react';
+import { Menu, Globe } from 'lucide-react';
 import { audioSynth } from '../../utils/audioSynth';
 
 interface NavbarProps {
@@ -13,8 +9,9 @@ interface NavbarProps {
   onOpenMenu?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenMenu }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenMenu }) => {
   const { language, toggleLanguage } = useLanguage();
+  const isAr = language === 'ar';
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<string>('#ecosystem');
 
@@ -33,22 +30,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMenu }) => {
   }, []);
 
   const navItems = [
-    {
-      label: language === 'ar' ? 'المنظومة' : 'Ecosystem',
-      href: '#ecosystem',
-    },
-    {
-      label: language === 'ar' ? 'المواقع المخصصة' : 'Custom Sites',
-      href: '#custom-studio',
-    },
-    {
-      label: language === 'ar' ? 'الباقات والأسعار' : 'Pricing',
-      href: '#pricing',
-    },
-    {
-      label: language === 'ar' ? 'تواصل معنا' : 'Contact',
-      href: '#contact',
-    },
+    { label: isAr ? 'المنظومة' : 'Ecosystem', href: '#ecosystem' },
+    { label: isAr ? 'المواقع المخصصة' : 'Custom Studio', href: '#custom-studio' },
+    { label: isAr ? 'الباقات' : 'Pricing', href: '#pricing' },
+    { label: isAr ? 'تواصل معنا' : 'Contact', href: '#contact' },
   ];
 
   useEffect(() => {
@@ -76,12 +61,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMenu }) => {
 
     const targetEl = document.querySelector(href) as HTMLElement | null;
     if (targetEl) {
-      const headerOffset = 75;
+      const headerOffset = 72;
       const targetTop = Math.max(0, targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset);
 
       window.scrollTo({ top: targetTop, behavior: 'smooth' });
 
-      const lenis = (window as unknown as { __lenis?: any }).__lenis;
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, opts: { duration: number; force: boolean }) => void } }).__lenis;
       if (lenis && typeof lenis.scrollTo === 'function') {
         try {
           lenis.scrollTo(targetTop, { duration: 0.8, force: true });
@@ -99,131 +84,108 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMenu }) => {
     try {
       audioSynth.playHoverBlip();
     } catch {}
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts: any) => void } }).__lenis;
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts: { duration: number }) => void } }).__lenis;
     if (lenis) {
-      lenis.scrollTo(0, { duration: 1.2 });
+      lenis.scrollTo(0, { duration: 1.0 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <>
-      <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#041a12]/95 backdrop-blur-xl border-b border-[#1b4d3b]/40 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.6)]'
-            : 'bg-[#041a12]/50 backdrop-blur-md border-b border-[#1b4d3b]/20 py-4'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo Brand */}
-          <a
-            href="#hero"
-            onClick={handleLogoClick}
-            className="flex items-center gap-2.5 group focus:outline-none"
+    <header
+      className={`fixed top-0 inset-x-0 z-50 h-[68px] transition-colors duration-200 border-b ${
+        isScrolled
+          ? 'bg-[#060A14]/95 border-white/[0.1] backdrop-blur-md'
+          : 'bg-[#060A14]/85 border-white/[0.06] backdrop-blur-md'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Clean Brand Wordmark */}
+        <a
+          href="#hero"
+          onClick={handleLogoClick}
+          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060A14] rounded-lg"
+        >
+          <div className="w-8 h-8 rounded-lg bg-[#0B1120] border border-white/[0.1] flex items-center justify-center p-1 overflow-hidden">
+            <MuhabEmblemImage size={22} />
+          </div>
+          <span className="font-bold text-[#F8FAFC] text-base tracking-[0.14em] leading-none">
+            MUHAB
+          </span>
+        </a>
+
+        {/* Desktop Single-Line Navigation */}
+        <nav role="navigation" aria-label="Main Navigation" className="hidden lg:block">
+          <ul className="flex items-center gap-7 m-0 p-0 list-none">
+            {navItems.map((item) => {
+              const isActive = activeNav === item.href;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      handleNavClick(e, item.href);
+                      setActiveNav(item.href);
+                    }}
+                    className={`relative py-2 text-xs font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3] rounded ${
+                      isActive ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      className={`block absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#E5D3B3] transition-opacity duration-200 ${
+                        isActive ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent hover:bg-white/[0.04] border border-white/[0.1] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer whitespace-nowrap"
+            aria-label="Switch Language"
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#a6ff2e] via-[#84cc16] to-[#041a12] p-0.5 shadow-[0_0_15px_rgba(166,255,46,0.25)] group-hover:shadow-[0_0_25px_rgba(166,255,46,0.4)] transition-all duration-300">
-              <div className="w-full h-full bg-[#020a06] rounded-[9px] flex items-center justify-center p-0.5 overflow-hidden">
-                <MuhabEmblemImage size={22} />
-              </div>
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#a6ff2e] rounded-full ring-2 ring-[#020a06] animate-pulse" />
-            </div>
+            <Globe className="w-3.5 h-3.5 text-[#E5D3B3]" />
+            <span>{isAr ? 'EN' : 'عربي'}</span>
+          </button>
 
-            <div className="flex flex-col">
-              <span className="font-black text-white text-sm sm:text-base tracking-wider leading-tight flex items-center gap-1.5">
-                MUHAB <span className="text-[#a6ff2e] font-semibold text-[9px] tracking-widest px-1.5 py-0.5 rounded bg-[#a6ff2e]/10 border border-[#a6ff2e]/30">STUDIO</span>
-              </span>
-              <span className="text-[9px] sm:text-[10px] text-[#84FF00]/80 font-medium tracking-wider">
-                {language === 'ar' ? 'منظومة الأعمال الرقمية' : 'Digital Commerce Ecosystem'}
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation Links with Animated Pill Navigation */}
-          <div className="hidden lg:flex items-center bg-[#071d14]/85 border border-emerald-500/25 p-1 rounded-full backdrop-blur-xl shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
-            <nav role="navigation" aria-label="Main Navigation">
-              <ul className="flex items-center gap-0.5 m-0 p-0 list-none">
-                {navItems.map((item) => {
-                  const isActive = activeNav === item.href;
-                  return (
-                    <li key={item.href} className="relative">
-                      <a
-                        href={item.href}
-                        onClick={(e) => {
-                          handleNavClick(e, item.href);
-                          setActiveNav(item.href);
-                        }}
-                        className={`relative z-10 inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-bold transition-colors duration-200 select-none whitespace-nowrap rounded-full cursor-pointer focus:outline-none ${
-                          isActive
-                            ? 'text-[#020a06]'
-                            : 'text-slate-300 hover:text-white'
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="navbarActivePill"
-                            className="absolute inset-0 bg-[#a6ff2e] rounded-full shadow-[0_0_20px_rgba(166,255,46,0.35)] -z-10"
-                            transition={{ type: 'spring', stiffness: 500, damping: 36 }}
-                          />
-                        )}
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </div>
-
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            {/* Language Switcher Pill (ع / EN) */}
-            <button
-              onClick={() => {
-                toggleLanguage();
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#12261e] hover:bg-[#18352a] border border-[#234939] text-slate-200 hover:text-[#a6ff2e] transition-all duration-200 shadow-sm cursor-pointer active:scale-95"
-              title="Switch Language (AR / EN)"
-            >
-              <Globe className="w-3 h-3 text-[#a6ff2e]" />
-              <span className="tracking-wider">{language === 'ar' ? 'ع / EN' : 'AR / EN'}</span>
-            </button>
-
-            {/* Single High-Contrast Pill CTA: Scrolls to Pricing */}
-            <a
-              href="#pricing"
-              onClick={(e) => handleNavClick(e, '#pricing')}
-              className="inline-flex items-center justify-center rounded-full bg-[#84FF00] hover:bg-[#99ff33] text-[#050706] font-bold text-xs py-2 px-5 shadow-[0_0_20px_rgba(132,255,0,0.28)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer"
-            >
-              {language === 'ar' ? 'اختر باقتك' : 'View Packages'}
-            </a>
-          </div>
-
-          {/* Mobile & Tablet Menu Button - Instant Click Response */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={() => {
-                toggleLanguage();
-              }}
-              className="min-h-[36px] px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#12261e] hover:bg-[#18352a] border border-[#234939] text-[#a6ff2e] active:scale-95 transition-all cursor-pointer shadow-sm"
-              aria-label="Switch Language"
-            >
-              {language === 'ar' ? 'ع / EN' : 'AR / EN'}
-            </button>
-            <button
-              onClick={() => {
-                onOpenMenu?.();
-              }}
-              className="w-9 h-9 rounded-full bg-[#12261e] hover:bg-[#18352a] border border-[#234939] text-slate-200 hover:text-[#a6ff2e] focus:outline-none flex items-center justify-center active:scale-95 transition-all cursor-pointer shadow-sm"
-              aria-label="Open Navigation Menu"
-            >
-              <Menu className="w-4 h-4 text-[#a6ff2e]" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onOpenContact?.()}
+            className="inline-flex items-center justify-center rounded-lg bg-[#E5D3B3] hover:bg-[#F2E4C8] text-[#060A14] font-bold text-xs py-2 px-4 transition-colors cursor-pointer whitespace-nowrap active:scale-[0.98]"
+          >
+            {isAr ? 'اطلب التفعيل' : 'Activate Now'}
+          </button>
         </div>
-      </header>
-    </>
+
+        {/* Mobile Actions */}
+        <div className="flex lg:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-medium bg-[#0B1120] border border-white/[0.1] text-[#E5D3B3] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3]"
+            aria-label="Switch Language"
+          >
+            {isAr ? 'EN' : 'عربي'}
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenMenu?.()}
+            className="w-[44px] h-[44px] rounded-lg bg-[#0B1120] border border-white/[0.1] text-[#F8FAFC] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3]"
+            aria-label="Open Navigation Menu"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </header>
   );
 };
-

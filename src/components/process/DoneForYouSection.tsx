@@ -10,75 +10,74 @@ export const DoneForYouSection: React.FC = () => {
     ? [
         {
           num: '01',
-          title: 'اختر باقتك (30 ثانية)',
-          desc: 'اختر الباقة وأدخل اسمك ورقمك فقط بدون أي نماذج طويلة.',
+          title: 'اختر باقتك',
+          desc: 'حدد الباقة المناسبة وأدخل اسمك ورقم جوالك فقط بدون أي نماذج طويلة.',
         },
         {
           num: '02',
-          title: 'محادثة واتساب مباشرة',
-          desc: 'أرسل لنا شعارك ومنيوك بدون إنشاء حسابات أو تعقيد.',
+          title: 'تنسيق مباشر عبر واتساب',
+          desc: 'أرسل شعارك وقائمتك عبر محادثة واتساب مباشرة بدون تسجيل حسابات.',
         },
         {
           num: '03',
           title: 'نطلق نظامك خلال 48 ساعة',
-          desc: 'فريق مهاب يجهز كل شيء ويسلمك النظام جاهزاً للعمل.',
+          desc: 'فريق مهاب يجهز الإعدادات بالكامل ويسلمك المنظومة جاهزة للتشغيل.',
         },
       ]
     : [
         {
           num: '01',
-          title: 'Pick Your Package (30s)',
-          desc: 'Select your tier and enter only your name and mobile number.',
+          title: 'Select your package',
+          desc: 'Pick the tier that fits your venue and share only your name and phone number.',
         },
         {
           num: '02',
-          title: 'Direct WhatsApp Concierge',
-          desc: 'Send us your logo and menu directly with zero account signups.',
+          title: 'WhatsApp concierge handoff',
+          desc: 'Send your logo and menu directly in WhatsApp with zero self-serve signup.',
         },
         {
           num: '03',
-          title: 'Live Within 48 Hours',
-          desc: 'Our team configures everything and hands over your ready system.',
+          title: 'Live within 48 hours',
+          desc: 'Our team configures every module and delivers your workspace ready to operate.',
         },
       ];
 
   return (
-    <section className="relative py-16 sm:py-20 bg-[#050706] px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-          <p className="text-xs font-semibold text-[#84FF00] mb-2">
-            {isAr ? 'بدون أي تعقيد تقني' : 'ZERO SELF-SETUP HASSLE'}
+    <section className="relative py-20 sm:py-24 bg-[#060A14] px-4 sm:px-6 lg:px-8 border-b border-white/[0.06]">
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-xl text-start mb-12">
+          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#E5D3B3] mb-2">
+            {isAr ? 'آلية التفعيل' : 'Done-For-You Onboarding'}
           </p>
           <h2
-            className={`text-2xl sm:text-3xl font-black text-[#F5F5F7] text-balance ${
-              isAr ? 'leading-[1.25]' : 'leading-tight tracking-tight'
+            className={`text-2xl sm:text-3xl font-bold text-[#F8FAFC] text-balance ${
+              isAr ? 'leading-[1.25]' : 'leading-[1.15] tracking-tight'
             }`}
           >
-            {isAr ? 'نجهز لك كل شيء' : 'We Set Up Everything For You'}
+            {isAr ? 'نجهز لك كل شيء بدون عناء تقني' : 'We handle the entire setup for you.'}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Clean Horizontal Numbered Editorial Rail */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-white/[0.08] divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-white/[0.08]">
           {steps.map((step, idx) => (
             <motion.div
               key={step.num}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-card p-6 flex flex-col justify-between"
+              transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="py-7 md:px-7 first:md:ps-0 last:md:pe-0 text-start"
             >
-              <div>
-                <span className="inline-block text-xs font-bold font-mono tabular-nums text-[#84FF00] mb-3">
-                  {step.num}
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-[#F5F5F7] mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+              <span className="inline-block text-xs font-mono font-semibold text-[#E5D3B3] tabular-nums mb-3">
+                {step.num}
+              </span>
+              <h3 className="text-lg font-bold text-[#F8FAFC] mb-2">
+                {step.title}
+              </h3>
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
+                {step.desc}
+              </p>
             </motion.div>
           ))}
         </div>

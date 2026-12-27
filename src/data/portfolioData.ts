@@ -5,7 +5,7 @@ export const projects: Project[] = [
   {
     id: 'gotcha-fresh-tea',
     slug: 'gotcha-fresh-tea',
-    titleAr: 'جوتشا فريش تي — جدة',
+    titleAr: 'جوتشا فريش تي، جدة',
     titleEn: 'Gotcha Fresh Tea | Jeddah Flagship',
     category: 'tea',
     categoryLabelAr: 'المقاهي والشاي المتخصص',
@@ -44,13 +44,13 @@ export const projects: Project[] = [
       'زيادة حجم الطلبات المباشرة بنسبة +190% عبر الجوال',
       'قائمة تفاعلية تختصر وقت انتظار العميل أمام الكاشير',
       'سرعة تحميل استثنائية 0.7 ثانية على شبكات 5G',
-      'ربط كامل وسلس مع نقاط البيع وطباعة الفواتير الفورية'
+      'ربط كامل مع نقاط البيع وتوجيه الطلبات للمطبخ فوراً'
     ],
     highlightPointsEn: [
       '+190% direct order volume via mobile browser',
       'Interactive visual menu drastically reducing cashier queue time',
       'Sub-second 0.7s loading speed across Saudi 5G networks',
-      'Seamless POS synchronization and instant receipt routing'
+      'Direct POS synchronization and instant kitchen order routing'
     ],
   },
   {
@@ -68,8 +68,8 @@ export const projects: Project[] = [
     metricsAr: '+230% طلبات المنيو • 4.9★ تقييم',
     metricsEn: '+230% Menu Orders • 4.9★ Rating',
     tags: ['Next.js', 'Digital Menu', 'POS Integration', 'Fast-Food Architecture', 'Apple Pay'],
-    accentColor: '#F59E0B',
-    gradientBg: 'from-amber-950/40 via-[#182a1e] to-[#041a12]',
+    accentColor: '#E5D3B3',
+    gradientBg: 'from-[#0F172A] via-[#0B1120] to-[#060A14]',
     image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
     liveUrl: 'https://damascene.vercel.app/#cat-chicken-shawarma',
     devicePreview: {
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     metricsAr: '100% جلسات محجوزة • شاي أوجي أصيل',
     metricsEn: '100% Fully Booked • Uji Zen Flight',
     tags: ['Next.js', 'Minimalist UI', 'Table Reservations', 'Apple Pay', 'Zen Motion'],
-    accentColor: '#a6ff2e',
+    accentColor: '#E5D3B3',
     gradientBg: 'from-emerald-950 via-[#12261e] to-[#041a12]',
     image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=80',
     liveUrl: 'https://ueno-saryo.vercel.app/',
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     metricsAr: '6.4% معدل تحويل • توصيل سريع بالرياض وجدة',
     metricsEn: '6.4% Conversion • Same-Day Dispatch',
     tags: ['Next.js', 'Tailwind CSS', 'Apple Pay', 'Shopify Headless', 'Saudi Logistics API'],
-    accentColor: '#a6ff2e',
+    accentColor: '#E5D3B3',
     gradientBg: 'from-emerald-950 via-[#12261e] to-[#041a12]',
     image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=1200&q=80',
     devicePreview: {
@@ -271,7 +271,7 @@ export const projects: Project[] = [
     metricsAr: '45+ صفقة استثمارية • 99% سرعة استجابة',
     metricsEn: '45+ Deals Closed • 99% Response Rate',
     tags: ['Next.js', 'Interactive Maps', 'WhatsApp Direct', 'Lead Engine'],
-    accentColor: '#a6ff2e',
+    accentColor: '#E5D3B3',
     gradientBg: 'from-emerald-950 via-[#12261e] to-[#041a12]',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
     devicePreview: {
@@ -388,15 +388,15 @@ export const ecosystemProducts: EcosystemProduct[] = [
       'قائمة طعام تفاعلية فائقة الجمال تعرض صور وفيديوهات الأطباق والسعرات',
       'الطلب المباشر والدفع الفوري من طاولة العميل عبر Apple Pay و مدى',
       'نظام استلام من السيارة (Drive-Thru) مع إشعار فور وصول لوحة المركبة',
-      'ربط سحابي مباشر مع طابعات المطبخ وشاشات الطهاة بدون تأخير',
+      'ربط سحابي مباشر مع شاشات تحضير المطبخ لتسريع التشغيل',
       'أرباحك لك بالكامل بنسبة 100% بدون أي نسبة مبيعات أو عمولات وسيط'
     ],
     featuresEn: [
       'Mouth-watering visual menu with HD photos, video clips, and nutritional tags',
       'Self-checkout from dining tables via instant Apple Pay and Mada',
       'Curbside pickup system with automated car arrival notifications',
-      'Direct cloud link to kitchen prep screens and thermal receipt printers',
-      'Zero commission fees on your revenue — you keep 100% of food sales'
+      'Direct cloud link to kitchen prep displays for faster floor speed',
+      'Zero commission fees on your revenue: you keep 100% of food sales'
     ],
     highlightMetricAr: '0% عمولات • توفير أكثر من 18,000 ر.س شهرياً',
     highlightMetricEn: '0% Commission • Save 18,000+ SAR Monthly',
@@ -430,7 +430,7 @@ export const services: ServiceItem[] = [
     icon: 'Layout',
     tagAr: 'تصميم راقٍ',
     tagEn: 'Bespoke UI',
-    accent: '#a6ff2e',
+    accent: '#E5D3B3',
   },
   {
     id: 'engineering-dev',
@@ -459,24 +459,24 @@ export const services: ServiceItem[] = [
     id: 'payment-automation',
     titleAr: 'ربط المبيعات والمدفوعات السعودية',
     titleEn: 'Saudi Payment Gateways & Automation',
-    descAr: 'ربط معتمد ومباشر مع بوابات الدفع الوطنية (مدى، أبل باي، تمارا، تابي، وسداد) وأنظمة المحاسبة ونقاط البيع السحابية المعتمدة لدى هيئة الزكاة.',
-    descEn: 'Direct integration with Saudi national payment rails (Mada, Apple Pay, Tamara, Tabby, SADAD) and ZATCA-compliant cloud POS systems.',
+    descAr: 'ربط معتمد ومباشر مع بوابات الدفع الوطنية (مدى، أبل باي، تمارا، تابي، وسداد) وأنظمة نقاط البيع السحابية وتوجيه الطلبات.',
+    descEn: 'Direct integration with Saudi national payment rails (Mada, Apple Pay, Tamara, Tabby, SADAD) and cloud POS order routing.',
     deliverablesAr: [
       'تفعيل الدفع بلمسة واحدة عبر Apple Pay و مدى',
       'ربط أنظمة التقسيط والشراء بالدفع الآجل',
-      'الفوترة الإلكترونية المتوافقة مع هيئة الزكاة (ZATCA)',
+      'توجيه الطلبات الفوري بين الصالة والمطبخ',
       'أتمتة تأكيد الطلبات وإشعارات العملاء عبر واتساب'
     ],
     deliverablesEn: [
       'One-tap Apple Pay and Mada debit processing',
       'Tamara & Tabby BNPL split-payment integration',
-      'ZATCA-compliant Phase 2 electronic invoicing',
+      'Instant floor-to-kitchen order routing',
       'Automated order confirmation via WhatsApp Business API'
     ],
     icon: 'CreditCard',
     tagAr: 'مدى وApple Pay',
     tagEn: 'Mada & BNPL',
-    accent: '#F59E0B',
+    accent: '#E5D3B3',
   },
   {
     id: 'google-nfc-reputation',
@@ -499,7 +499,7 @@ export const services: ServiceItem[] = [
     icon: 'Star',
     tagAr: 'تقييم 5 نجوم',
     tagEn: '5-Star Boost',
-    accent: '#a6ff2e',
+    accent: '#E5D3B3',
   },
   {
     id: 'seo-dominance',
@@ -545,7 +545,7 @@ export const services: ServiceItem[] = [
     icon: 'ShieldCheck',
     tagAr: 'دعم 24/7',
     tagEn: '24/7 Support',
-    accent: '#F59E0B',
+    accent: '#E5D3B3',
   },
 ];
 
@@ -577,15 +577,15 @@ export const trustRibbonData: TrustPill[] = [
     icon: 'Award',
     titleAr: 'تكامل البوابات السعودية المعتمدة',
     titleEn: 'Certified Saudi Financial Core',
-    subtitleAr: 'ربط رسمي فوري مع مدى وApple Pay وسداد، متوافق كلياً مع الفوترة الإلكترونية وهيئة الزكاة والضريبة (ZATCA).',
-    subtitleEn: 'Native certified integrations with Mada, Apple Pay & Sadad, fully compliant with ZATCA e-invoicing.',
+    subtitleAr: 'ربط رسمي فوري مع مدى وApple Pay وسداد لتجربة دفع سريعة ومباشرة.',
+    subtitleEn: 'Native integrations with Mada, Apple Pay & Sadad for fast direct checkout.',
     image: getAssetUrl('assets/icons/saudi-shield.jpg'),
     badgeAr: 'مدى & Apple Pay معتمد',
     badgeEn: 'Mada & Apple Pay',
   },
   {
     id: 'google-dominance',
-    icon: 'Sparkles',
+    icon: 'Search',
     titleAr: 'تصدر محركات البحث وسيو متقدم',
     titleEn: 'Search Dominance & Growth',
     subtitleAr: 'بنية برمجية معمارية نظيفة وهندسة بيانات Schema تضمن هيمنة موقعك في نتائج Google الأولى واكتساب عملاء دائمين.',
@@ -796,7 +796,7 @@ export const translations = {
     // Metrics
     metricsBadge: 'Performance Proof',
     metricsTitle: 'Websites Built for Tangible Growth in the Saudi Market',
-    metricsSubtitle: 'Excellence is not an accident — it is an uncompromising technical standard built into every single line of code.',
+    metricsSubtitle: 'Excellence is not an accident: it is a technical standard built into every line of code.',
     compareTitle: 'MUHAB Bespoke Engineering vs Traditional Agencies',
     compareCustomTitle: 'MUHAB Studio (Bespoke Engineering)',
     compareTemplateTitle: 'Generic Agencies & Cheap Templates',

@@ -14,14 +14,11 @@ if (typeof window !== 'undefined') {
 import { Navbar } from './components/layout/Navbar';
 import { CurvedNavigation } from './components/navigation';
 import { HeroSection } from './components/hero/HeroSection';
-import { EcosystemComparisonSection } from './components/ecosystem/EcosystemComparisonSection';
 import { EcosystemBentoSection } from './components/ecosystem/EcosystemBentoSection';
 import { CustomStudioSection } from './components/portfolio/CustomStudioSection';
-import { DoneForYouSection } from './components/process/DoneForYouSection';
 import { PricingSection } from './components/pricing/PricingSection';
-import { AuthoritySection } from './components/metrics/AuthoritySection';
 import { ContactHubFaqSection } from './components/faq/ContactHubFaqSection';
-import { IntroSplashScreen, NotFoundPage, FloatingWhatsApp } from './components/common';
+import { NotFoundPage, FloatingWhatsApp } from './components/common';
 import { Footer } from './components/layout/Footer';
 import { LivePreviewModal } from './components/portfolio/LivePreviewModal';
 import { PackageCheckoutModal } from './components/contact/PackageCheckoutModal';
@@ -38,14 +35,10 @@ export function AppContent() {
     return normalized !== '' && normalized !== '/';
   });
 
-  const [introExiting, setIntroExiting] = useState(false);
-  const [introFinished, setIntroFinished] = useState(false);
   const [curvedNavOpen, setCurvedNavOpen] = useState(false);
-
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>('annual');
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [selectedPackageId, setSelectedPackageId] = useState<string>('muhab-full-os');
-
   const [previewProject, setPreviewProject] = useState<Project | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -136,7 +129,7 @@ export function AppContent() {
 
   if (isNotFound) {
     return (
-      <div className="min-h-dvh w-full bg-[#050706] text-[#F5F5F7] flex flex-col">
+      <div className="min-h-dvh w-full bg-[#060A14] text-[#F8FAFC] flex flex-col">
         <NotFoundPage onOpenContact={() => handleOpenCheckout('muhab-full-os')} />
         <PackageCheckoutModal
           isOpen={checkoutOpen}
@@ -150,107 +143,76 @@ export function AppContent() {
   }
 
   return (
-    <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#050706] text-[#F5F5F7] flex flex-col selection:bg-[#84FF00]/30 selection:text-[#84FF00] ambient-glow-bg">
-      {/* Global Scroll Progress Indicator */}
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#060A14] text-[#F8FAFC] flex flex-col selection:bg-[#E5D3B3]/25 selection:text-[#F8FAFC]">
       <motion.div
-        className="fixed top-0 inset-x-0 z-[70] h-[2px] bg-[#84FF00] origin-left rtl:origin-right pointer-events-none"
+        className="fixed top-0 inset-x-0 z-[70] h-[2px] bg-[#E5D3B3] origin-left rtl:origin-right pointer-events-none"
         style={{ scaleX: smoothProgress }}
       />
 
-      {/* Back to Top */}
       <AnimatePresence>
         {showBackToTop && !checkoutOpen && !previewProject && !curvedNavOpen && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, scale: 0.85, y: 16 }}
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 16 }}
+            exit={{ opacity: 0, scale: 0.9, y: 12 }}
             onClick={scrollToTop}
-            className="hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-[#84FF00] backdrop-blur-xl transition-all cursor-pointer"
+            className="hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-[#0B1120] hover:bg-[#101829] border border-white/[0.12] hover:border-[#E5D3B3]/40 text-[#E5D3B3] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060A14]"
             aria-label="Scroll to top"
           >
-            <ArrowUp className="w-5 h-5" />
+            <ArrowUp className="w-4 h-4" />
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* Section 0: Auto-Transitioning Logo Intro */}
-      <IntroSplashScreen
-        onStartExit={() => setIntroExiting(true)}
-        onComplete={() => setIntroFinished(true)}
-      />
-
-      {/* Sticky Global Navigation */}
       <Navbar
         onOpenContact={() => handleOpenCheckout('muhab-full-os')}
         onOpenMenu={() => setCurvedNavOpen(true)}
       />
 
-      {/* Mobile Navigation Drawer */}
       <CurvedNavigation
         isOpen={curvedNavOpen}
         onClose={() => setCurvedNavOpen(false)}
         onOpen={() => setCurvedNavOpen(true)}
         onToggle={() => setCurvedNavOpen((prev) => !prev)}
         onOpenContact={() => handleOpenCheckout('muhab-full-os')}
-        isIntroActive={!introFinished}
+        isIntroActive={false}
         isModalOpen={checkoutOpen || previewProject !== null}
       />
 
-      {/* Main 8-Section Architecture */}
-      <motion.main
-        animate={{
-          scale: introExiting ? 1 : 0.98,
-          opacity: introExiting ? 1 : 0.4,
-        }}
-        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="flex-1 flex flex-col origin-center w-full max-w-full overflow-x-hidden"
-      >
-        {/* Section 1: Ecosystem Hero */}
-        <HeroSection onSelectProject={handleSelectProjectId} />
+      {/* Streamlined Flagship Product-Company Flow */}
+      <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
+        <HeroSection
+          onSelectProject={handleSelectProjectId}
+          onOpenContact={() => handleOpenCheckout('muhab-full-os')}
+        />
 
-        {/* Section 2: Replace 5 Subscriptions Reframe */}
-        <EcosystemComparisonSection />
+        <EcosystemBentoSection onOpenContact={(pkgId) => handleOpenCheckout(pkgId)} />
 
-        {/* Section 3: MUHAB Ecosystem Grid (Live Demos First) */}
-        <EcosystemBentoSection />
-
-        {/* Section 4: Custom Flagship Websites Studio */}
         <CustomStudioSection onPreviewProject={(project) => setPreviewProject(project)} />
 
-        {/* Section 5: Done-For-You 3-Step Bridge */}
-        <DoneForYouSection />
-
-        {/* Section 6: Transparent Discounted Pricing */}
         <PricingSection
           billingCycle={billingCycle}
           onChangeBillingCycle={setBillingCycle}
           onSelectPackage={(pkgId) => handleOpenCheckout(pkgId)}
         />
 
-        {/* Section 7: Technical Authority & Saudi Compliance */}
-        <AuthoritySection />
-
-        {/* Section 8: Direct Contact Hub & Blunt FAQs */}
         <ContactHubFaqSection />
-      </motion.main>
+      </main>
 
       <Footer onOpenContact={() => handleOpenCheckout('muhab-full-os')} />
 
-      {/* Pinned WhatsApp Orb */}
       <FloatingWhatsApp
         phoneNumber={muhabConfig.whatsappNumber}
         isModalOpen={checkoutOpen || previewProject !== null || curvedNavOpen}
       />
 
-      {/* Live Interactive Project Modal */}
       <LivePreviewModal
         project={previewProject}
         onClose={() => setPreviewProject(null)}
         onRequestSimilar={() => handleOpenCheckout('custom-studio')}
       />
 
-      {/* Done-For-You Package -> Name & Number -> WhatsApp Modal */}
       <PackageCheckoutModal
         isOpen={checkoutOpen}
         selectedPackageId={selectedPackageId}

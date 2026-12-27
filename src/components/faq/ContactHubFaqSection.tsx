@@ -13,15 +13,15 @@ export const ContactHubFaqSection: React.FC = () => {
     ? [
         {
           q: 'هل يمكنني الإبقاء على نظام الكاشير الحالي؟',
-          a: 'نعم، باقة النمو (449 ر.س/شهرياً) تعمل بجانب نظام الكاشير الحالي لديك لتمنحك تقييمي وبوينت باس والبيجر الرقمي فوراً دون تغيير الكاشير.',
+          a: 'نعم، باقة النمو (150 ر.س/شهرياً) تعمل بجانب نظام الكاشير الحالي لديك لتمنحك تقييمي ونظام الطلبات المباشرة للكاشير والرابط الموحد دون تغيير الكاشير.',
         },
         {
-          q: 'ما الفرق بين فودس وبين Foodics و Qlub؟',
-          a: 'فودس يجمع الكاشير السحابي (مثل Foodics) مع منيو QR والدفع الفوري على الطاولة (مثل Qlub) في اشتراك واحد، مع ربط تلقائي بالولاء والتقييمات و0% عمولة على الطلبات.',
+          q: 'ما الذي يقدمه نظام فودس تحديداً؟',
+          a: 'فودس يركز على سرعة تشغيل المطاعم والكافيهات: كاشير سحابي سريع، طلب مباشر من الطاولة عبر QR، وتوجيه فوري للطلبات لشاشة المطبخ بدون أي عمولة على الطلبات.',
         },
         {
           q: 'هل توجد أي عمولة خفية على الطلبات؟',
-          a: 'لا، عمولة مهاب على طلباتك هي 0% دائماً. تدفع فقط الاشتراك الشهري أو السنوي الواضح، ورسوم بوابات الدفع البنكية (مدى/Apple Pay) تذهب مباشرة لحسابك.',
+          a: 'لا، عمولة مهاب على طلباتك هي 0% دائماً. تدفع فقط الاشتراك الشهري أو السنوي المعلن.',
         },
         {
           q: 'كم يستغرق إطلاق النظام؟',
@@ -29,29 +29,29 @@ export const ContactHubFaqSection: React.FC = () => {
         },
         {
           q: 'هل أستطيع شراء تقييمي منفرداً ثم الترقية لاحقاً؟',
-          a: 'بالتأكيد. يمكنك البدء بتقييمي منفرداً (149 ر.س/شهرياً) أو بوينت باس، والترقية للمنظومة الكاملة في أي وقت بضغطة زر.',
+          a: 'نعم. يمكنك البدء بتقييمي منفرداً (149 ر.س/شهرياً) أو بوينت باس، والترقية للمنظومة الكاملة في أي وقت.',
         },
         {
           q: 'هل أملك النطاق وبيانات عملائي بالكامل؟',
-          a: 'نعم، تملك 100% من النطاق (الدومين)، قاعدة بيانات عملائك، والكود المصدري لموقعك المخصص دون أي احتكار.',
+          a: 'نعم، تملك 100% من النطاق (الدومين)، قاعدة بيانات عملائك، والكود المصدري لموقعك المخصص.',
         },
       ]
     : [
         {
           q: 'Can I keep my current POS system?',
-          a: 'Yes. MUHAB Growth (449 SAR/mo) works right alongside your existing POS, adding Taqyeemi, PointPass, and Web Pagers with zero disruption.',
+          a: 'Yes. MUHAB Growth (150 SAR/mo) runs right alongside your existing POS, adding Taqyeemi, direct cashier ordering, and your unified Smart Bio Link with zero disruption.',
         },
         {
-          q: 'How is Foodus different from Foodics and Qlub?',
-          a: 'Foodus combines cloud POS with QR ordering and instant table checkout in one unified system, auto-synced with loyalty and reviews at 0% order commission.',
+          q: 'What does Foodus focus on?',
+          a: 'Foodus is built strictly for fast POS ordering, QR table ordering, live kitchen display routing, and faster floor turnover with 0% order commission.',
         },
         {
           q: 'Are there any hidden per-order commissions?',
-          a: 'Never. MUHAB charges 0% commission on your orders. You only pay your transparent plan rate plus standard Mada/Apple Pay bank processing.',
+          a: 'Never. MUHAB charges 0% commission on your orders. You only pay the transparent subscription rate shown above.',
         },
         {
           q: 'How long does launch take?',
-          a: 'Growth and Full OS packages are configured and launched Done-For-You within 24–48 hours. Custom Flagship Websites take 7–14 days.',
+          a: 'Growth and Full OS packages are configured and delivered within 24 to 48 hours. Custom Flagship Websites take 7 to 14 days.',
         },
         {
           q: 'Can I start with Taqyeemi standalone and upgrade later?',
@@ -63,6 +63,18 @@ export const ContactHubFaqSection: React.FC = () => {
         },
       ];
 
+  const handoffSteps = isAr
+    ? [
+        'اختر باقتك وأرسل اسمك ورقم جوالك',
+        'شارك شعارك وقائمتك عبر واتساب',
+        'يجهز فريق مهاب كل شيء خلال 48 ساعة',
+      ]
+    : [
+        'Pick your package with name and phone',
+        'Send your logo and menu on WhatsApp',
+        'Our team configures and launches in 48h',
+      ];
+
   const directWhatsAppUrl = `https://wa.me/${muhabConfig.whatsappNumber}?text=${encodeURIComponent(
     isAr
       ? 'السلام عليكم فريق مهاب، أود استشارة سريعة لاختيار الباقة الأنسب لنشاطي.'
@@ -70,38 +82,37 @@ export const ContactHubFaqSection: React.FC = () => {
   )}`;
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28 bg-[#050706] px-4 sm:px-6 lg:px-8 scroll-mt-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Right (RTL): 6 Clean Expandable FAQs */}
-        <div className="lg:col-span-7">
-          <p className="text-xs font-semibold text-[#84FF00] mb-2">
-            {isAr ? 'إجابات صريحة' : 'STRAIGHT ANSWERS'}
-          </p>
+    <section
+      id="contact"
+      className="relative py-20 sm:py-28 bg-[#060A14] px-4 sm:px-6 lg:px-8 scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="lg:col-span-7 text-start">
           <h2
-            className={`text-2xl sm:text-3xl font-black text-[#F5F5F7] mb-6 text-balance ${
-              isAr ? 'leading-[1.25]' : 'leading-tight tracking-tight'
+            className={`text-2xl sm:text-3xl font-bold text-[#F8FAFC] mb-6 text-balance ${
+              isAr ? 'leading-[1.25]' : 'leading-[1.15] tracking-tight'
             }`}
           >
-            {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
+            {isAr ? 'الأسئلة الشائعة' : 'Frequently asked questions'}
           </h2>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={idx} className="apple-card overflow-hidden">
+                <div key={idx}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-start cursor-pointer"
+                    className="w-full min-h-[52px] flex items-center justify-between gap-4 py-5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E5D3B3]"
                   >
-                    <span className="text-sm sm:text-base font-bold text-[#F5F5F7]">
+                    <span className="text-sm sm:text-base font-semibold text-[#F8FAFC]">
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#A1A1AA] shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#84FF00]' : ''
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#E5D3B3]' : 'text-[#8B9BB4]'
                       }`}
                     />
                   </button>
@@ -111,12 +122,12 @@ export const ContactHubFaqSection: React.FC = () => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22 }}
+                        transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 pb-5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed border-t border-white/[0.06] pt-3">
+                        <p className="pb-5 text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
                           {item.a}
-                        </div>
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -126,39 +137,46 @@ export const ContactHubFaqSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Left (RTL): Glowing Dark-Glass Direct Contact Card */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <div className="apple-card-featured p-6 sm:p-8">
-            <p className="text-xs font-semibold text-[#84FF00] mb-2">
-              {isAr ? 'تواصل مباشر بدون نماذج' : 'DIRECT CONCIERGE'}
-            </p>
-            <h3 className="text-2xl font-black text-[#F5F5F7] mb-3">
-              {isAr ? 'محتار أي باقة تناسب نشاطك؟' : 'Not sure which package fits your venue?'}
+          <div className="editorial-surface-featured p-6 sm:p-8 text-start">
+            <h3 className="text-2xl font-bold text-[#F8FAFC] mb-2">
+              {isAr ? 'نجهز لك كل شيء خلال 48 ساعة' : 'Live within 48 hours'}
             </h3>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed mb-7">
+            <p className="text-sm text-[#94A3B8] leading-relaxed mb-6">
               {isAr
-                ? 'تحدث مباشرة مع فريق مهاب على واتساب أو بالاتصال الهاتفي لنرشح لك الحل الأنسب خلال دقائق.'
-                : 'Message our team directly on WhatsApp or call us now for a tailored recommendation in minutes.'}
+                ? 'بدون نماذج تسجيل طويلة. تواصل مباشرة عبر واتساب أو الهاتف وسنبدأ الإعداد فوراً.'
+                : 'No self-serve signup forms. Message us on WhatsApp or call to start setup immediately.'}
             </p>
+
+            <ol className="space-y-2.5 mb-7 pb-6 border-b border-white/[0.08]">
+              {handoffSteps.map((step, i) => (
+                <li key={step} className="flex items-start gap-3 text-xs sm:text-sm text-[#CBD5E1]">
+                  <span className="font-mono font-semibold text-[#E5D3B3] tabular-nums shrink-0">
+                    0{i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
 
             <div className="space-y-3">
               <a
                 href={directWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 rounded-full bg-[#84FF00] hover:bg-[#99ff33] text-[#050706] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_0_28px_rgba(132,255,0,0.28)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+                className="w-full min-h-[46px] py-3 px-5 rounded-lg bg-[#E5D3B3] hover:bg-[#F2E4C8] text-[#060A14] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A]"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>{isAr ? 'تحدث معنا مباشرة على واتساب' : 'Chat Directly on WhatsApp'}</span>
+                <span>{isAr ? 'محادثة واتساب مباشرة' : 'Chat on WhatsApp'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
 
               <a
                 href={muhabConfig.telHref}
                 dir="ltr"
-                className="w-full py-3.5 px-6 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#F5F5F7] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors tabular-nums"
+                className="w-full min-h-[46px] py-3 px-5 rounded-lg bg-[#060A14] hover:bg-[#101829] border border-white/[0.14] text-[#F8FAFC] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5D3B3]"
               >
-                <Phone className="w-4 h-4 text-[#84FF00]" />
+                <Phone className="w-4 h-4 text-[#E5D3B3]" />
                 <span>{muhabConfig.formattedPhone}</span>
               </a>
             </div>
